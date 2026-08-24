@@ -1,0 +1,420 @@
+<div class="new-resource-page">
+
+  <div class="page-header">
+
+    <a
+      routerLink="/resources"
+      class="back-link">
+      ← Back to Resources
+    </a>
+
+    <h1>Add Resource</h1>
+
+    <p>
+      Add personnel, equipment, technology, or
+      facility capacity to the MissionPulse resource inventory.
+    </p>
+
+  </div>
+
+
+  <form
+    #resourceForm="ngForm"
+    (ngSubmit)="createResource()">
+
+
+    <!-- RESOURCE INFORMATION -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Resource Information</h2>
+
+        <p>
+          Enter the primary details for this resource.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+
+        <div class="form-group">
+
+          <label for="name">
+            Resource Name
+            <span>*</span>
+          </label>
+
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="Example: Network Operations Team"
+            [(ngModel)]="resource.name"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="code">
+            Resource Code
+            <span>*</span>
+          </label>
+
+          <input
+            id="code"
+            name="code"
+            type="text"
+            placeholder="Example: RES-011"
+            [(ngModel)]="resource.code"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="type">
+            Resource Type
+          </label>
+
+          <select
+            id="type"
+            name="type"
+            [(ngModel)]="resource.type">
+
+            <option value="Personnel">
+              Personnel
+            </option>
+
+            <option value="Equipment">
+              Equipment
+            </option>
+
+            <option value="Technology">
+              Technology
+            </option>
+
+            <option value="Facility">
+              Facility
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="role">
+            Role / Purpose
+            <span>*</span>
+          </label>
+
+          <input
+            id="role"
+            name="role"
+            type="text"
+            placeholder="Example: Network Operations"
+            [(ngModel)]="resource.role"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="location">
+            Location
+            <span>*</span>
+          </label>
+
+          <input
+            id="location"
+            name="location"
+            type="text"
+            placeholder="Example: Arlington, VA"
+            [(ngModel)]="resource.location"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="mission">
+            Mission Assignment
+          </label>
+
+          <select
+            id="mission"
+            name="mission"
+            [(ngModel)]="resource.missionId"
+            (ngModelChange)="onMissionChange()">
+
+            <option [ngValue]="null">
+              Unassigned
+            </option>
+
+            @for (
+              mission of missions;
+              track mission.id
+            ) {
+
+              <option
+                [ngValue]="mission.id">
+
+                {{ mission.name }}
+                ({{ mission.code }})
+
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CAPACITY -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Capacity & Allocation</h2>
+
+        <p>
+          Define total capacity and how much is
+          currently allocated.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+
+        <div class="form-group">
+
+          <label for="capacity">
+            Total Capacity
+            <span>*</span>
+          </label>
+
+          <input
+            id="capacity"
+            name="capacity"
+            type="number"
+            min="1"
+            [(ngModel)]="resource.capacity"
+            required>
+
+          <small>
+            Total amount available.
+          </small>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="allocated">
+            Allocated
+          </label>
+
+          <input
+            id="allocated"
+            name="allocated"
+            type="number"
+            min="0"
+            [max]="resource.capacity"
+            [(ngModel)]="resource.allocated">
+
+          <small>
+            Amount currently committed.
+          </small>
+
+        </div>
+
+      </div>
+
+
+      <div class="capacity-summary">
+
+        <div class="capacity-stat">
+
+          <span>
+            Capacity
+          </span>
+
+          <strong>
+            {{ resource.capacity }}
+          </strong>
+
+        </div>
+
+
+        <div class="capacity-stat">
+
+          <span>
+            Allocated
+          </span>
+
+          <strong>
+            {{ resource.allocated }}
+          </strong>
+
+        </div>
+
+
+        <div class="capacity-stat">
+
+          <span>
+            Available
+          </span>
+
+          <strong>
+            {{ availableCapacity }}
+          </strong>
+
+        </div>
+
+
+        <div class="capacity-stat">
+
+          <span>
+            Utilization
+          </span>
+
+          <strong>
+            {{ utilization }}%
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <div class="utilization-bar">
+
+        <div
+          class="utilization-fill"
+          [class.warning]="
+            utilization >= 75 &&
+            utilization < 90
+          "
+          [class.danger]="
+            utilization >= 90
+          "
+          [style.width.%]="
+            utilization
+          ">
+        </div>
+
+      </div>
+
+
+      @if (
+        resource.allocated >
+        resource.capacity
+      ) {
+
+        <p class="validation-error">
+          Allocated capacity cannot exceed
+          total capacity.
+        </p>
+
+      }
+
+    </section>
+
+
+    <!-- COST -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Cost Information</h2>
+
+        <p>
+          Enter the estimated resource cost.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="form-group">
+
+          <label for="cost">
+            Resource Cost
+          </label>
+
+          <div class="money-input">
+
+            <span>
+              $
+            </span>
+
+            <input
+              id="cost"
+              name="cost"
+              type="number"
+              min="0"
+              step="1000"
+              [(ngModel)]="resource.cost">
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ACTIONS -->
+
+    <div class="form-actions">
+
+      <a
+        routerLink="/resources"
+        class="cancel-button">
+        Cancel
+      </a>
+
+      <button
+        type="submit"
+        class="create-button"
+        [disabled]="
+          resourceForm.invalid ||
+          resource.allocated >
+            resource.capacity ||
+          isSubmitting
+        ">
+
+        @if (isSubmitting) {
+          Adding Resource...
+        } @else {
+          + Add Resource
+        }
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

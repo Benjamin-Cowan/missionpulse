@@ -1,0 +1,470 @@
+<div class="resources-page">
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+
+    <div class="page-title">
+      <h1>Resources</h1>
+
+      <p>
+        Monitor personnel, technology, equipment,
+        facilities, assignments, capacity, and utilization.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="primary-button"
+      routerLink="/resources/new">
+      + Add Resource
+    </button>
+
+  </section>
+
+
+  <!-- SUMMARY -->
+  <section class="summary-grid">
+
+    <article class="summary-card">
+
+      <span class="summary-label">
+        Total Resources
+      </span>
+
+      <strong>
+        {{ summary?.totalResources ?? 0 }}
+      </strong>
+
+      <p>
+        All tracked resources
+      </p>
+
+    </article>
+
+
+    <article class="summary-card">
+
+      <span class="summary-label">
+        Available
+      </span>
+
+      <strong class="available-value">
+        {{ summary?.availableResources ?? 0 }}
+      </strong>
+
+      <p>
+        Ready for assignment
+      </p>
+
+    </article>
+
+
+    <article class="summary-card">
+
+      <span class="summary-label">
+        Assigned
+      </span>
+
+      <strong class="assigned-value">
+        {{ summary?.assignedResources ?? 0 }}
+      </strong>
+
+      <p>
+        Supporting missions
+      </p>
+
+    </article>
+
+
+    <article class="summary-card">
+
+      <span class="summary-label">
+        Limited
+      </span>
+
+      <strong class="limited-value">
+        {{ summary?.limitedResources ?? 0 }}
+      </strong>
+
+      <p>
+        High resource utilization
+      </p>
+
+    </article>
+
+
+    <article class="summary-card">
+
+      <span class="summary-label">
+        Avg. Utilization
+      </span>
+
+      <strong>
+        {{ summary?.averageUtilization ?? 0 }}%
+      </strong>
+
+      <div class="progress">
+
+        <div
+          class="progress-bar"
+          [style.width.%]="
+            summary?.averageUtilization ?? 0
+          ">
+        </div>
+
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!-- FILTERS -->
+  <section class="toolbar">
+
+    <div class="search-wrapper">
+
+      <span class="search-icon">
+        &#128269;
+      </span>
+
+      <input
+        type="text"
+        placeholder="Search resources, missions, roles, codes, or locations..."
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()">
+
+    </div>
+
+
+    <select
+      [(ngModel)]="selectedType"
+      (change)="applyFilters()">
+
+      <option value="All">
+        All Types
+      </option>
+
+      <option value="Personnel">
+        Personnel
+      </option>
+
+      <option value="Equipment">
+        Equipment
+      </option>
+
+      <option value="Technology">
+        Technology
+      </option>
+
+      <option value="Facility">
+        Facility
+      </option>
+
+    </select>
+
+
+    <select
+      [(ngModel)]="selectedStatus"
+      (change)="applyFilters()">
+
+      <option value="All">
+        All Statuses
+      </option>
+
+      <option value="Available">
+        Available
+      </option>
+
+      <option value="Assigned">
+        Assigned
+      </option>
+
+      <option value="Limited">
+        Limited
+      </option>
+
+      <option value="Unavailable">
+        Unavailable
+      </option>
+
+    </select>
+
+
+    <button
+      type="button"
+      class="clear-button"
+      (click)="clearFilters()">
+
+      Clear
+
+    </button>
+
+  </section>
+
+
+  <!-- RESOURCE INVENTORY -->
+  <section class="resource-panel">
+
+    <div class="panel-header">
+
+      <div>
+        <h2>Resource Inventory</h2>
+
+        <p>
+          {{ filteredResources.length }}
+          resources shown
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+      <div class="resource-table">
+
+        <!-- TABLE HEADER -->
+        <div class="table-header">
+
+          <span>Resource</span>
+          <span>Type</span>
+          <span>Status</span>
+          <span>Assignment</span>
+          <span>Capacity</span>
+          <span>Allocated</span>
+          <span>Utilization</span>
+          <span>Location</span>
+
+        </div>
+
+
+        <!-- ROWS -->
+        @for (
+          resource of filteredResources;
+          track resource.id
+        ) {
+
+          <div class="resource-row">
+
+            <!-- RESOURCE -->
+            <div class="resource-name">
+
+              <div
+                class="resource-icon"
+                [class.personnel]="
+                  resource.type === 'Personnel'
+                "
+                [class.technology]="
+                  resource.type === 'Technology'
+                "
+                [class.equipment]="
+                  resource.type === 'Equipment'
+                "
+                [class.facility]="
+                  resource.type === 'Facility'
+                ">
+
+                @switch (resource.type) {
+
+                  @case ('Personnel') {
+                    P
+                  }
+
+                  @case ('Technology') {
+                    T
+                  }
+
+                  @case ('Equipment') {
+                    E
+                  }
+
+                  @case ('Facility') {
+                    F
+                  }
+
+                }
+
+              </div>
+
+
+              <div>
+
+                <strong>
+                  {{ resource.name }}
+                </strong>
+
+                <span>
+                  {{ resource.code }}
+                  ·
+                  {{ resource.role }}
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- TYPE -->
+            <span class="type-label">
+              {{ resource.type }}
+            </span>
+
+
+            <!-- STATUS -->
+            <span
+              class="status"
+              [class.status-available]="
+                resource.status === 'Available'
+              "
+              [class.status-assigned]="
+                resource.status === 'Assigned'
+              "
+              [class.status-limited]="
+                resource.status === 'Limited'
+              "
+              [class.status-unavailable]="
+                resource.status === 'Unavailable'
+              ">
+
+              {{ resource.status }}
+
+            </span>
+
+
+            <!-- ASSIGNMENT -->
+            <div class="assignment">
+
+              @if (resource.missionId !== null) {
+
+                <strong>
+                  {{ getMissionName(resource.missionId) }}
+                </strong>
+
+                <span>
+                  {{ getMissionCode(resource.missionId) }}
+                </span>
+
+              } @else {
+
+                <strong class="unassigned">
+                  Unassigned
+                </strong>
+
+                <span>
+                  Available for mission
+                </span>
+
+              }
+
+            </div>
+
+
+            <!-- CAPACITY -->
+            <div class="capacity-cell">
+
+              <strong>
+                {{ resource.capacity }}
+              </strong>
+
+              <span>
+                Total
+              </span>
+
+            </div>
+
+
+            <!-- ALLOCATED -->
+            <div class="allocated-cell">
+
+              <strong>
+                {{ resource.allocated }}
+              </strong>
+
+              <span>
+                In use
+              </span>
+
+            </div>
+
+
+            <!-- UTILIZATION -->
+            <div class="utilization">
+
+              <div class="utilization-label">
+
+                <strong>
+                  {{ getUtilization(resource) }}%
+                </strong>
+
+                <span>
+                  {{ resource.capacity - resource.allocated }}
+                  available
+                </span>
+
+              </div>
+
+
+              <div class="progress">
+
+                <div
+                  class="progress-bar"
+                  [class.good]="
+                    getUtilizationClass(resource) === 'good'
+                  "
+                  [class.warning]="
+                    getUtilizationClass(resource) === 'warning'
+                  "
+                  [class.danger]="
+                    getUtilizationClass(resource) === 'danger'
+                  "
+                  [style.width.%]="
+                    getUtilization(resource)
+                  ">
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- LOCATION -->
+            <span class="location">
+              {{ resource.location }}
+            </span>
+
+          </div>
+
+        } @empty {
+
+          <div class="empty-state">
+
+            <div class="empty-icon">
+              ◫
+            </div>
+
+            <h3>No resources found</h3>
+
+            <p>
+              Try changing your search or filters.
+            </p>
+
+            <button
+              type="button"
+              (click)="clearFilters()">
+
+              Clear Filters
+
+            </button>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

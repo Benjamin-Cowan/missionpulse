@@ -1,0 +1,341 @@
+<div class="missions-page">
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+
+    <div>
+      <h1>Missions</h1>
+      <p>
+        Track mission status, readiness, ownership, priority, and operational progress.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="new-mission-button"
+      routerLink="/missions/new">
+      + New Mission
+    </button>
+
+  </section>
+
+
+  <!-- SUMMARY CARDS -->
+  <section class="summary-grid">
+
+    <div class="summary-card">
+      <span>Total Missions</span>
+      <strong>{{ missions.length }}</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Active</span>
+      <strong>{{ activeCount }}</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>At Risk</span>
+      <strong class="warning-text">
+        {{ atRiskCount }}
+      </strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Completed</span>
+      <strong class="success-text">
+        {{ completedCount }}
+      </strong>
+    </div>
+
+  </section>
+
+
+  <!-- FILTERS -->
+  <section class="toolbar">
+
+    <div class="search-wrapper">
+
+      <span class="search-icon">
+        &#128269;
+      </span>
+
+      <input
+        type="text"
+        placeholder="Search missions, owners, codes, or locations..."
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()">
+
+    </div>
+
+
+    <select
+      [(ngModel)]="selectedStatus"
+      (change)="applyFilters()">
+
+      <option value="All">
+        All Statuses
+      </option>
+
+      <option value="Planning">
+        Planning
+      </option>
+
+      <option value="Active">
+        Active
+      </option>
+
+      <option value="At Risk">
+        At Risk
+      </option>
+
+      <option value="Completed">
+        Completed
+      </option>
+
+    </select>
+
+
+    <select
+      [(ngModel)]="selectedPriority"
+      (change)="applyFilters()">
+
+      <option value="All">
+        All Priorities
+      </option>
+
+      <option value="Critical">
+        Critical
+      </option>
+
+      <option value="High">
+        High
+      </option>
+
+      <option value="Medium">
+        Medium
+      </option>
+
+      <option value="Low">
+        Low
+      </option>
+
+    </select>
+
+
+    <button
+      type="button"
+      class="clear-button"
+      (click)="clearFilters()">
+      Clear
+    </button>
+
+  </section>
+
+
+  <!-- MISSION CARDS -->
+  <section class="mission-grid">
+
+    @for (mission of filteredMissions; track mission.id) {
+
+      <article class="mission-card">
+
+        <!-- TOP -->
+        <div class="mission-card-header">
+
+          <div>
+
+            <span class="mission-code">
+              {{ mission.code }}
+            </span>
+
+            <h2>
+              {{ mission.name }}
+            </h2>
+
+          </div>
+
+          <span
+            class="status"
+            [class.status-planning]="mission.status === 'Planning'"
+            [class.status-active]="mission.status === 'Active'"
+            [class.status-risk]="mission.status === 'At Risk'"
+            [class.status-completed]="mission.status === 'Completed'">
+
+            {{ mission.status }}
+
+          </span>
+
+        </div>
+
+
+        <!-- DESCRIPTION -->
+        <p class="description">
+          {{ mission.description }}
+        </p>
+
+
+        <!-- READINESS -->
+        <div class="readiness-section">
+
+          <div class="readiness-header">
+
+            <span>
+              Mission Readiness
+            </span>
+
+            <strong>
+              {{ mission.readiness }}%
+            </strong>
+
+          </div>
+
+          <div class="progress">
+
+            <div
+              class="progress-bar"
+              [class.progress-good]="mission.readiness >= 80"
+              [class.progress-warning]="
+                mission.readiness >= 60 &&
+                mission.readiness < 80
+              "
+              [class.progress-danger]="mission.readiness < 60"
+              [style.width.%]="mission.readiness">
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- INFO -->
+        <div class="mission-info-grid">
+
+          <div class="info-item">
+            <span>Owner</span>
+            <strong>{{ mission.owner }}</strong>
+          </div>
+
+          <div class="info-item">
+            <span>Priority</span>
+
+            <strong
+              class="priority"
+              [class.priority-critical]="mission.priority === 'Critical'"
+              [class.priority-high]="mission.priority === 'High'"
+              [class.priority-medium]="mission.priority === 'Medium'"
+              [class.priority-low]="mission.priority === 'Low'">
+
+              {{ mission.priority }}
+
+            </strong>
+          </div>
+
+          <div class="info-item">
+            <span>Team</span>
+            <strong>
+              {{ mission.teamSize }} members
+            </strong>
+          </div>
+
+          <div class="info-item">
+            <span>Location</span>
+            <strong>
+              {{ mission.location }}
+            </strong>
+          </div>
+
+        </div>
+
+
+        <!-- DATES -->
+        <div class="mission-dates">
+
+          <div>
+            <span>Start</span>
+            <strong>
+              {{ mission.startDate | date:'MMM d, y' }}
+            </strong>
+          </div>
+
+          <div class="date-divider"></div>
+
+          <div>
+            <span>Target Completion</span>
+            <strong>
+              {{ mission.endDate | date:'MMM d, y' }}
+            </strong>
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="mission-card-footer">
+
+          <div class="budget">
+
+            <span>
+              Budget
+            </span>
+
+            <strong>
+              {{ mission.budget | currency:'USD':'symbol':'1.0-0' }}
+            </strong>
+
+          </div>
+
+          <div class="actions">
+
+            <button
+              type="button"
+              class="secondary-button"
+              [routerLink]="['/missions', mission.id, 'edit']">
+
+              Edit
+
+            </button>
+
+            <button
+              type="button"
+              class="view-button"
+              [routerLink]="['/missions', mission.id]">
+
+              View Mission →
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    } @empty {
+
+      <div class="empty-state">
+
+        <div class="empty-icon">
+          ◎
+        </div>
+
+        <h2>No missions found</h2>
+
+        <p>
+          Try changing your search or filter criteria.
+        </p>
+
+        <button
+          type="button"
+          (click)="clearFilters()">
+
+          Clear Filters
+
+        </button>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

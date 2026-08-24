@@ -1,0 +1,498 @@
+<div class="new-risk-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+
+    <a
+      routerLink="/risks"
+      class="back-link">
+      ← Back to Risks
+    </a>
+
+    <h1>Add Risk</h1>
+
+    <p>
+      Identify, assess, assign, and track a new operational risk.
+    </p>
+
+  </div>
+
+
+  <form
+    #riskForm="ngForm"
+    (ngSubmit)="createRisk()">
+
+
+    <!-- =========================
+         RISK INFORMATION
+    ========================== -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Risk Information</h2>
+
+        <p>
+          Define the risk and the mission it affects.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <!-- RISK TITLE -->
+
+        <div class="form-group">
+
+          <label for="title">
+            Risk Title
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="title"
+            name="title"
+            type="text"
+            placeholder="Example: Network capacity shortfall"
+            [(ngModel)]="risk.title"
+            required>
+
+        </div>
+
+
+        <!-- RISK CODE -->
+
+        <div class="form-group">
+
+          <label for="code">
+            Risk Code
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="code"
+            name="code"
+            type="text"
+            placeholder="Example: RSK-009"
+            [(ngModel)]="risk.code"
+            required>
+
+        </div>
+
+
+        <!-- MISSION -->
+
+        <div class="form-group">
+
+          <label for="mission">
+            Mission
+            <span class="required">*</span>
+          </label>
+
+          <select
+            id="mission"
+            name="mission"
+            [(ngModel)]="risk.missionId"
+            required>
+
+            @for (
+              mission of missions;
+              track mission.id
+            ) {
+
+              <option
+                [ngValue]="mission.id">
+
+                {{ mission.name }}
+                ({{ mission.code }})
+
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+
+        <!-- OWNER -->
+
+        <div class="form-group">
+
+          <label for="owner">
+            Risk Owner
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="owner"
+            name="owner"
+            type="text"
+            placeholder="Enter risk owner"
+            [(ngModel)]="risk.owner"
+            required>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         RISK ASSESSMENT
+    ========================== -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Risk Assessment</h2>
+
+        <p>
+          Assess probability, impact, severity,
+          and current risk status.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <!-- PROBABILITY -->
+
+        <div class="form-group">
+
+          <label for="probability">
+            Probability
+          </label>
+
+          <select
+            id="probability"
+            name="probability"
+            [(ngModel)]="risk.probability"
+            (ngModelChange)="updateSeverity()">
+
+            <option value="Low">
+              Low
+            </option>
+
+            <option value="Medium">
+              Medium
+            </option>
+
+            <option value="High">
+              High
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- IMPACT -->
+
+        <div class="form-group">
+
+          <label for="impact">
+            Impact
+          </label>
+
+          <select
+            id="impact"
+            name="impact"
+            [(ngModel)]="risk.impact"
+            (ngModelChange)="updateSeverity()">
+
+            <option value="Low">
+              Low
+            </option>
+
+            <option value="Medium">
+              Medium
+            </option>
+
+            <option value="High">
+              High
+            </option>
+
+            <option value="Critical">
+              Critical
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="form-group">
+
+          <label for="status">
+            Status
+          </label>
+
+          <select
+            id="status"
+            name="status"
+            [(ngModel)]="risk.status">
+
+            <option value="Open">
+              Open
+            </option>
+
+            <option value="Monitoring">
+              Monitoring
+            </option>
+
+            <option value="Mitigating">
+              Mitigating
+            </option>
+
+            <option value="Resolved">
+              Resolved
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- ESCALATED -->
+
+        <div class="form-group">
+
+          <label>
+            Escalation
+          </label>
+
+          <label class="checkbox-control">
+
+            <input
+              type="checkbox"
+              name="escalated"
+              [(ngModel)]="risk.escalated">
+
+            <span>
+              Escalate this risk
+            </span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+      <!-- SEVERITY PREVIEW -->
+
+      <div class="severity-section">
+
+        <div>
+
+          <span class="severity-label">
+            Calculated Severity
+          </span>
+
+          <p>
+            Based on probability and impact.
+          </p>
+
+        </div>
+
+
+        <div
+          class="severity-score"
+          [class.severity-low]="
+            risk.severity <= 2
+          "
+          [class.severity-medium]="
+            risk.severity > 2 &&
+            risk.severity <= 4
+          "
+          [class.severity-high]="
+            risk.severity > 4 &&
+            risk.severity < 9
+          "
+          [class.severity-critical]="
+            risk.severity >= 9
+          ">
+
+          {{ risk.severity }}
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         SCHEDULE
+    ========================== -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Risk Schedule</h2>
+
+        <p>
+          Track when the risk was identified and
+          when resolution is expected.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <!-- IDENTIFIED DATE -->
+
+        <div class="form-group">
+
+          <label for="dateIdentified">
+            Date Identified
+          </label>
+
+          <input
+            id="dateIdentified"
+            name="dateIdentified"
+            type="date"
+            [(ngModel)]="risk.dateIdentified">
+
+        </div>
+
+
+        <!-- TARGET DATE -->
+
+        <div class="form-group">
+
+          <label for="targetResolutionDate">
+            Target Resolution Date
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="targetResolutionDate"
+            name="targetResolutionDate"
+            type="date"
+            [(ngModel)]="risk.targetResolutionDate"
+            required>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         DESCRIPTION
+    ========================== -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Description & Mitigation</h2>
+
+        <p>
+          Describe the risk and how the team plans
+          to reduce or manage it.
+        </p>
+
+      </div>
+
+
+      <!-- DESCRIPTION -->
+
+      <div class="form-group">
+
+        <label for="description">
+          Risk Description
+        </label>
+
+        <textarea
+          id="description"
+          name="description"
+          rows="5"
+          maxlength="500"
+          placeholder="Describe the risk, its cause, and potential effect..."
+          [(ngModel)]="risk.description">
+        </textarea>
+
+        <div class="character-count">
+          {{ risk.description.length }} / 500
+        </div>
+
+      </div>
+
+
+      <!-- MITIGATION -->
+
+      <div class="form-group mitigation-group">
+
+        <label for="mitigationPlan">
+          Mitigation Plan
+        </label>
+
+        <textarea
+          id="mitigationPlan"
+          name="mitigationPlan"
+          rows="5"
+          maxlength="500"
+          placeholder="Describe how this risk will be reduced or managed..."
+          [(ngModel)]="risk.mitigationPlan">
+        </textarea>
+
+        <div class="character-count">
+          {{ risk.mitigationPlan.length }} / 500
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         ACTIONS
+    ========================== -->
+
+    <div class="form-actions">
+
+      <a
+        routerLink="/risks"
+        class="cancel-button">
+        Cancel
+      </a>
+
+
+      <button
+        type="submit"
+        class="create-button"
+        [disabled]="
+          riskForm.invalid ||
+          isSubmitting
+        ">
+
+        @if (isSubmitting) {
+
+          Adding Risk...
+
+        } @else {
+
+          + Add Risk
+
+        }
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

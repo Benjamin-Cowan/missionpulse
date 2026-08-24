@@ -1,0 +1,300 @@
+<div class="login-page">
+
+  <!-- LEFT SIDE -->
+  <section class="brand-panel">
+
+    <div class="brand-content">
+
+      <div class="logo">
+        <div class="logo-icon">M</div>
+
+        <div>
+          <h1>MissionPulse</h1>
+          <span>Operations Intelligence Platform</span>
+        </div>
+      </div>
+
+      <div class="brand-message">
+        <span class="eyebrow">MISSION OPERATIONS</span>
+
+        <h2>
+          Turn mission data into
+          operational readiness.
+        </h2>
+
+        <p>
+          Track missions, readiness, staffing,
+          risks, resources, and milestones from
+          one centralized command center.
+        </p>
+      </div>
+
+      <div class="feature-list">
+
+        <div class="feature">
+          <span class="feature-icon">✓</span>
+
+          <div>
+            <strong>Mission Readiness</strong>
+            <p>Monitor readiness across active operations.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">✓</span>
+
+          <div>
+            <strong>Risk Intelligence</strong>
+            <p>Identify and prioritize operational risks.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">✓</span>
+
+          <div>
+            <strong>Resource Visibility</strong>
+            <p>Understand staffing and resource coverage.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="brand-footer">
+      Portfolio Project • Angular
+    </div>
+
+  </section>
+
+
+  <!-- LOGIN SIDE -->
+  <section class="login-panel">
+
+    <div class="login-card">
+
+      <div class="mobile-logo">
+        <div class="logo-icon">M</div>
+
+        <strong>MissionPulse</strong>
+      </div>
+
+      <div class="login-header">
+        <h2>Welcome back</h2>
+
+        <p>
+          Sign in to access the MissionPulse command center.
+        </p>
+      </div>
+
+
+      <!-- DEMO ACCOUNT -->
+      <div class="demo-box">
+        <strong>Portfolio Demo</strong>
+
+        <span>
+          Email: demo@missionpulse.com
+        </span>
+
+        <span>
+          Password: mission123
+        </span>
+      </div>
+
+
+      <form
+        [formGroup]="loginForm"
+        (ngSubmit)="login()">
+
+        <!-- EMAIL -->
+        <div class="form-group">
+
+          <label for="email">
+            Email address
+          </label>
+
+          <div
+            class="input-wrapper"
+            [class.input-error]="
+              email?.invalid &&
+              (email?.touched || submitted)
+            ">
+
+            <span class="input-icon">
+              @
+            </span>
+
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="name@organization.gov"
+              autocomplete="email">
+
+          </div>
+
+          @if (
+            email?.hasError('required') &&
+            (email?.touched || submitted)
+          ) {
+            <small class="error-message">
+              Email is required.
+            </small>
+          }
+
+          @if (
+            email?.hasError('email') &&
+            (email?.touched || submitted)
+          ) {
+            <small class="error-message">
+              Enter a valid email address.
+            </small>
+          }
+
+        </div>
+
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+
+          <div class="label-row">
+            <label for="password">
+              Password
+            </label>
+
+            <button
+              type="button"
+              class="forgot-button">
+              Forgot password?
+            </button>
+          </div>
+
+          <div
+            class="input-wrapper"
+            [class.input-error]="
+              password?.invalid &&
+              (password?.touched || submitted)
+            ">
+
+            <span class="input-icon">
+              ●
+            </span>
+
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password">
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePassword()">
+
+              {{ showPassword ? 'Hide' : 'Show' }}
+
+            </button>
+
+          </div>
+
+          @if (
+            password?.hasError('required') &&
+            (password?.touched || submitted)
+          ) {
+            <small class="error-message">
+              Password is required.
+            </small>
+          }
+
+          @if (
+            password?.hasError('minlength') &&
+            (password?.touched || submitted)
+          ) {
+            <small class="error-message">
+              Password must be at least 6 characters.
+            </small>
+          }
+
+        </div>
+
+
+        <!-- REMEMBER -->
+        <div class="remember-row">
+
+          <label class="checkbox-label">
+
+            <input
+              type="checkbox"
+              formControlName="rememberMe">
+
+            <span>
+              Remember me
+            </span>
+
+          </label>
+
+          <span class="secure-login">
+            Secure access
+          </span>
+
+        </div>
+
+
+        <!-- LOGIN ERROR -->
+        @if (loginError) {
+
+          <div class="login-error">
+            {{ loginError }}
+          </div>
+
+        }
+
+
+        <!-- SUBMIT -->
+        <button
+          class="login-button"
+          type="submit">
+
+          Sign in to MissionPulse
+
+          <span>
+            →
+          </span>
+
+        </button>
+
+      </form>
+
+
+      <div class="divider">
+        <span>Portfolio Demo</span>
+      </div>
+
+
+      <button
+        type="button"
+        class="demo-login"
+        (click)="
+          loginForm.patchValue({
+            email: 'demo@missionpulse.com',
+            password: 'mission123'
+          })
+        ">
+
+        Fill demo credentials
+
+      </button>
+
+
+      <p class="login-footer">
+        This application is a portfolio project and
+        does not contain real operational data.
+      </p>
+
+    </div>
+
+  </section>
+
+</div>

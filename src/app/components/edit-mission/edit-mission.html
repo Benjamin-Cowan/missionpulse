@@ -1,0 +1,340 @@
+<div class="edit-mission-page">
+
+  @if (mission) {
+
+    <div class="page-header">
+
+      <a
+        routerLink="/missions"
+        class="back-link">
+        ← Back to Missions
+      </a>
+
+      <h1>Edit Mission</h1>
+
+      <p>
+        Update mission details, ownership,
+        schedule, readiness, staffing, and budget.
+      </p>
+
+    </div>
+
+
+    <form
+      #missionForm="ngForm"
+      (ngSubmit)="updateMission()">
+
+
+      <section class="form-card">
+
+        <div class="card-header">
+          <h2>Mission Information</h2>
+          <p>Update the primary mission information.</p>
+        </div>
+
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label for="name">
+              Mission Name
+            </label>
+
+            <input
+              id="name"
+              name="name"
+              type="text"
+              [(ngModel)]="mission.name"
+              required>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="code">
+              Mission Code
+            </label>
+
+            <input
+              id="code"
+              name="code"
+              type="text"
+              [(ngModel)]="mission.code"
+              required>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="owner">
+              Mission Owner
+            </label>
+
+            <input
+              id="owner"
+              name="owner"
+              type="text"
+              [(ngModel)]="mission.owner"
+              required>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="location">
+              Location
+            </label>
+
+            <input
+              id="location"
+              name="location"
+              type="text"
+              [(ngModel)]="mission.location"
+              required>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="status">
+              Status
+            </label>
+
+            <select
+              id="status"
+              name="status"
+              [(ngModel)]="mission.status">
+
+              <option value="Planning">
+                Planning
+              </option>
+
+              <option value="Active">
+                Active
+              </option>
+
+              <option value="At Risk">
+                At Risk
+              </option>
+
+              <option value="Completed">
+                Completed
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="priority">
+              Priority
+            </label>
+
+            <select
+              id="priority"
+              name="priority"
+              [(ngModel)]="mission.priority">
+
+              <option value="Low">
+                Low
+              </option>
+
+              <option value="Medium">
+                Medium
+              </option>
+
+              <option value="High">
+                High
+              </option>
+
+              <option value="Critical">
+                Critical
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <section class="form-card">
+
+        <div class="card-header">
+          <h2>Schedule</h2>
+          <p>Update mission dates.</p>
+        </div>
+
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label for="startDate">
+              Start Date
+            </label>
+
+            <input
+              id="startDate"
+              name="startDate"
+              type="date"
+              [(ngModel)]="mission.startDate"
+              required>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="endDate">
+              End Date
+            </label>
+
+            <input
+              id="endDate"
+              name="endDate"
+              type="date"
+              [(ngModel)]="mission.endDate"
+              required>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <section class="form-card">
+
+        <div class="card-header">
+          <h2>Operational Details</h2>
+          <p>
+            Update readiness, staffing, and budget.
+          </p>
+        </div>
+
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label for="teamSize">
+              Team Size
+            </label>
+
+            <input
+              id="teamSize"
+              name="teamSize"
+              type="number"
+              min="0"
+              [(ngModel)]="mission.teamSize">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="budget">
+              Budget
+            </label>
+
+            <input
+              id="budget"
+              name="budget"
+              type="number"
+              min="0"
+              [(ngModel)]="mission.budget">
+
+          </div>
+
+        </div>
+
+
+        <div class="readiness-section">
+
+          <div class="range-header">
+
+            <label for="readiness">
+              Mission Readiness
+            </label>
+
+            <strong>
+              {{ mission.readiness }}%
+            </strong>
+
+          </div>
+
+          <input
+            id="readiness"
+            name="readiness"
+            type="range"
+            min="0"
+            max="100"
+            [(ngModel)]="mission.readiness">
+
+        </div>
+
+      </section>
+
+
+      <section class="form-card">
+
+        <div class="card-header">
+          <h2>Description</h2>
+          <p>Update the mission scope and objectives.</p>
+        </div>
+
+        <div class="form-group">
+
+          <textarea
+            id="description"
+            name="description"
+            rows="6"
+            [(ngModel)]="mission.description">
+          </textarea>
+
+        </div>
+
+      </section>
+
+
+      <div class="form-actions">
+
+        <a
+          routerLink="/missions"
+          class="cancel-button">
+          Cancel
+        </a>
+
+        <button
+          type="submit"
+          class="update-button"
+          [disabled]="
+            missionForm.invalid ||
+            isSubmitting
+          ">
+
+          @if (isSubmitting) {
+            Saving...
+          } @else {
+            Save Changes
+          }
+
+        </button>
+
+      </div>
+
+    </form>
+
+  }
+
+</div>

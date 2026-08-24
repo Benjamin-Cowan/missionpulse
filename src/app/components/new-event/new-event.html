@@ -1,0 +1,521 @@
+<div class="new-event-page">
+
+  <div class="page-header">
+
+    <a
+      routerLink="/timeline"
+      class="back-link">
+      ← Back to Timeline
+    </a>
+
+    <h1>Add Event</h1>
+
+    <p>
+      Add a mission milestone, review, deployment,
+      deadline, meeting, or other operational event.
+    </p>
+
+  </div>
+
+
+  <form
+    #eventForm="ngForm"
+    (ngSubmit)="createEvent()">
+
+
+    <!-- EVENT INFORMATION -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Event Information</h2>
+
+        <p>
+          Define the event and the mission it belongs to.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <!-- TITLE -->
+
+        <div class="form-group">
+
+          <label for="title">
+            Event Title
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="title"
+            name="title"
+            type="text"
+            placeholder="Example: Security Readiness Review"
+            [(ngModel)]="event.title"
+            required>
+
+        </div>
+
+
+        <!-- CODE -->
+
+        <div class="form-group">
+
+          <label for="code">
+            Event Code
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="code"
+            name="code"
+            type="text"
+            placeholder="Example: EVT-011"
+            [(ngModel)]="event.code"
+            required>
+
+        </div>
+
+
+        <!-- MISSION -->
+
+        <div class="form-group">
+
+          <label for="mission">
+            Mission
+            <span class="required">*</span>
+          </label>
+
+          <select
+            id="mission"
+            name="mission"
+            [(ngModel)]="event.missionId"
+            required>
+
+            @for (
+              mission of missions;
+              track mission.id
+            ) {
+
+              <option [ngValue]="mission.id">
+                {{ mission.name }}
+                ({{ mission.code }})
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+
+        <!-- TYPE -->
+
+        <div class="form-group">
+
+          <label for="type">
+            Event Type
+          </label>
+
+          <select
+            id="type"
+            name="type"
+            [(ngModel)]="event.type">
+
+            <option value="Milestone">
+              Milestone
+            </option>
+
+            <option value="Review">
+              Review
+            </option>
+
+            <option value="Deployment">
+              Deployment
+            </option>
+
+            <option value="Deadline">
+              Deadline
+            </option>
+
+            <option value="Meeting">
+              Meeting
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="form-group">
+
+          <label for="status">
+            Status
+          </label>
+
+          <select
+            id="status"
+            name="status"
+            [(ngModel)]="event.status"
+            (ngModelChange)="onStatusChange()">
+
+            <option value="Upcoming">
+              Upcoming
+            </option>
+
+            <option value="Due Soon">
+              Due Soon
+            </option>
+
+            <option value="Delayed">
+              Delayed
+            </option>
+
+            <option value="Completed">
+              Completed
+            </option>
+
+            <option value="Cancelled">
+              Cancelled
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- PRIORITY -->
+
+        <div class="form-group">
+
+          <label for="priority">
+            Priority
+          </label>
+
+          <select
+            id="priority"
+            name="priority"
+            [(ngModel)]="event.priority">
+
+            <option value="Low">
+              Low
+            </option>
+
+            <option value="Medium">
+              Medium
+            </option>
+
+            <option value="High">
+              High
+            </option>
+
+            <option value="Critical">
+              Critical
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- OWNER -->
+
+        <div class="form-group">
+
+          <label for="owner">
+            Event Owner
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="owner"
+            name="owner"
+            type="text"
+            placeholder="Enter event owner"
+            [(ngModel)]="event.owner"
+            required>
+
+        </div>
+
+
+        <!-- LOCATION -->
+
+        <div class="form-group">
+
+          <label for="location">
+            Location
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="location"
+            name="location"
+            type="text"
+            placeholder="Example: Arlington, VA"
+            [(ngModel)]="event.location"
+            required>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SCHEDULE -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Event Schedule</h2>
+
+        <p>
+          Define when the event begins and ends.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <!-- START DATE -->
+
+        <div class="form-group">
+
+          <label for="startDate">
+            Start Date
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="startDate"
+            name="startDate"
+            type="date"
+            [(ngModel)]="event.startDate"
+            required>
+
+        </div>
+
+
+        <!-- END DATE -->
+
+        <div class="form-group">
+
+          <label for="endDate">
+            End Date
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="endDate"
+            name="endDate"
+            type="date"
+            [(ngModel)]="event.endDate"
+            required>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- DESCRIPTION -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Event Description</h2>
+
+        <p>
+          Add context, objectives, and important details
+          for this timeline event.
+        </p>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="description">
+          Description
+        </label>
+
+        <textarea
+          id="description"
+          name="description"
+          rows="6"
+          maxlength="500"
+          placeholder="Describe the event, expected outcome, and important details..."
+          [(ngModel)]="event.description">
+        </textarea>
+
+        <div class="character-count">
+          {{ event.description.length }} / 500
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PREVIEW -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Event Preview</h2>
+
+        <p>
+          Preview how this event is categorized.
+        </p>
+
+      </div>
+
+
+      <div class="event-preview">
+
+        <div
+          class="event-icon"
+          [class.type-milestone]="
+            event.type === 'Milestone'
+          "
+          [class.type-review]="
+            event.type === 'Review'
+          "
+          [class.type-deployment]="
+            event.type === 'Deployment'
+          "
+          [class.type-deadline]="
+            event.type === 'Deadline'
+          "
+          [class.type-meeting]="
+            event.type === 'Meeting'
+          ">
+
+          @switch (event.type) {
+
+            @case ('Milestone') {
+              M
+            }
+
+            @case ('Review') {
+              R
+            }
+
+            @case ('Deployment') {
+              D
+            }
+
+            @case ('Deadline') {
+              DL
+            }
+
+            @case ('Meeting') {
+              MT
+            }
+
+          }
+
+        </div>
+
+
+        <div class="preview-content">
+
+          <span class="preview-code">
+            {{ event.code || 'EVT-000' }}
+          </span>
+
+          <strong>
+            {{ event.title || 'New Timeline Event' }}
+          </strong>
+
+          <div class="preview-meta">
+
+            <span>
+              {{ event.type }}
+            </span>
+
+            <span>•</span>
+
+            <span>
+              {{ event.status }}
+            </span>
+
+            <span>•</span>
+
+            <span>
+              {{ event.priority }}
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <span
+          class="status-badge"
+          [class.status-upcoming]="
+            event.status === 'Upcoming'
+          "
+          [class.status-due]="
+            event.status === 'Due Soon'
+          "
+          [class.status-delayed]="
+            event.status === 'Delayed'
+          "
+          [class.status-completed]="
+            event.status === 'Completed'
+          "
+          [class.status-cancelled]="
+            event.status === 'Cancelled'
+          ">
+
+          {{ event.status }}
+
+        </span>
+
+      </div>
+
+    </section>
+
+
+    <!-- ACTIONS -->
+
+    <div class="form-actions">
+
+      <a
+        routerLink="/timeline"
+        class="cancel-button">
+        Cancel
+      </a>
+
+      <button
+        type="submit"
+        class="create-button"
+        [disabled]="
+          eventForm.invalid ||
+          isSubmitting
+        ">
+
+        @if (isSubmitting) {
+          Adding Event...
+        } @else {
+          + Add Event
+        }
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

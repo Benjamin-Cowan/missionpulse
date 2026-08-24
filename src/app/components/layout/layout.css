@@ -1,0 +1,27 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-content {
+  min-height: 100vh;
+  margin-left: 250px;
+  background: #f5f7fa;
+
+  transition: margin-left 0.2s ease;
+}
+
+.page-content {
+  padding: 24px;
+}
+
+/* Icon-only sidebar on smaller screens */
+@media (max-width: 768px) {
+  .app-content {
+    margin-left: 72px;
+  }
+
+  .page-content {
+    padding: 16px;
+  }
+}

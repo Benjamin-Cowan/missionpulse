@@ -1,0 +1,436 @@
+<div class="new-team-member-page">
+
+  <div class="page-header">
+
+    <a
+      routerLink="/team"
+      class="back-link">
+      ← Back to Team
+    </a>
+
+    <h1>Add Team Member</h1>
+
+    <p>
+      Add personnel, define their role and skills,
+      and assign them to MissionPulse missions.
+    </p>
+
+  </div>
+
+
+  <form
+    #memberForm="ngForm"
+    (ngSubmit)="createMember()">
+
+
+    <!-- MEMBER INFORMATION -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Team Member Information</h2>
+
+        <p>
+          Enter the member's basic information.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="form-group">
+
+          <label for="name">
+            Full Name
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="Example: Jordan Lee"
+            [(ngModel)]="member.name"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="employeeId">
+            Employee ID
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="employeeId"
+            name="employeeId"
+            type="text"
+            placeholder="Example: EMP-011"
+            [(ngModel)]="member.employeeId"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="email">
+            Email
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="name@missionpulse.com"
+            [(ngModel)]="member.email"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="phone">
+            Phone
+          </label>
+
+          <input
+            id="phone"
+            name="phone"
+            type="text"
+            placeholder="(703) 555-0111"
+            [(ngModel)]="member.phone">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="role">
+            Role
+          </label>
+
+          <select
+            id="role"
+            name="role"
+            [(ngModel)]="member.role">
+
+            <option value="Mission Lead">
+              Mission Lead
+            </option>
+
+            <option value="Operations">
+              Operations
+            </option>
+
+            <option value="Engineering">
+              Engineering
+            </option>
+
+            <option value="Security">
+              Security
+            </option>
+
+            <option value="Analyst">
+              Analyst
+            </option>
+
+            <option value="Program Manager">
+              Program Manager
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="location">
+            Location
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="location"
+            name="location"
+            type="text"
+            placeholder="Example: Arlington, VA"
+            [(ngModel)]="member.location"
+            required>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- UTILIZATION -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Capacity & Utilization</h2>
+
+        <p>
+          Define the member's workload and available capacity.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="form-group">
+
+          <label for="capacity">
+            Capacity
+          </label>
+
+          <input
+            id="capacity"
+            name="capacity"
+            type="number"
+            min="0"
+            max="100"
+            [(ngModel)]="member.capacity">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="utilization">
+            Utilization
+          </label>
+
+          <input
+            id="utilization"
+            name="utilization"
+            type="number"
+            min="0"
+            max="100"
+            [(ngModel)]="member.utilization"
+            (ngModelChange)="onUtilizationChange()">
+
+        </div>
+
+      </div>
+
+
+      <div class="utilization-summary">
+
+        <div>
+
+          <span>Utilization</span>
+
+          <strong>
+            {{ member.utilization }}%
+          </strong>
+
+        </div>
+
+        <div>
+
+          <span>Status</span>
+
+          <strong>
+            {{ member.status }}
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <div class="progress">
+
+        <div
+          class="progress-bar"
+          [class.warning]="
+            member.utilization >= 80 &&
+            member.utilization < 95
+          "
+          [class.danger]="
+            member.utilization >= 95
+          "
+          [style.width.%]="
+            member.utilization
+          ">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- MISSION ASSIGNMENTS -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Mission Assignments</h2>
+
+        <p>
+          Select one or more missions this member supports.
+        </p>
+
+      </div>
+
+
+      <div class="mission-grid">
+
+        @for (
+          mission of missions;
+          track mission.id
+        ) {
+
+          <button
+            type="button"
+            class="mission-option"
+            [class.selected]="
+              isMissionSelected(mission.id)
+            "
+            (click)="toggleMission(mission.id)">
+
+            <div>
+
+              <strong>
+                {{ mission.name }}
+              </strong>
+
+              <span>
+                {{ mission.code }}
+              </span>
+
+            </div>
+
+            <span class="selection-mark">
+
+              @if (
+                isMissionSelected(mission.id)
+              ) {
+                ✓
+              } @else {
+                +
+              }
+
+            </span>
+
+          </button>
+
+        }
+
+      </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Skills</h2>
+
+        <p>
+          Add technical, operational, or management skills.
+        </p>
+
+      </div>
+
+
+      <div class="skill-entry">
+
+        <input
+          type="text"
+          name="skillText"
+          placeholder="Example: Risk Management"
+          [(ngModel)]="skillText"
+          (keydown.enter)="
+            $event.preventDefault();
+            addSkill()
+          ">
+
+        <button
+          type="button"
+          (click)="addSkill()">
+          + Add
+        </button>
+
+      </div>
+
+
+      @if (
+        member.skills.length > 0
+      ) {
+
+        <div class="skills-list">
+
+          @for (
+            skill of member.skills;
+            track $index
+          ) {
+
+            <span class="skill">
+
+              {{ skill }}
+
+              <button
+                type="button"
+                (click)="removeSkill($index)">
+                ×
+              </button>
+
+            </span>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+
+    <!-- ACTIONS -->
+
+    <div class="form-actions">
+
+      <a
+        routerLink="/team"
+        class="cancel-button">
+        Cancel
+      </a>
+
+      <button
+        type="submit"
+        class="create-button"
+        [disabled]="
+          memberForm.invalid ||
+          isSubmitting
+        ">
+
+        @if (isSubmitting) {
+          Adding Member...
+        } @else {
+          + Add Team Member
+        }
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

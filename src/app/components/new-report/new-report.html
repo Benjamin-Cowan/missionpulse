@@ -1,0 +1,507 @@
+<div class="new-report-page">
+
+  <div class="page-header">
+
+    <a
+      routerLink="/reports"
+      class="back-link">
+      ← Back to Reports
+    </a>
+
+    <h1>Create Report</h1>
+
+    <p>
+      Create a mission performance, readiness,
+      risk, resource, budget, or after-action report.
+    </p>
+
+  </div>
+
+
+  <form
+    #reportForm="ngForm"
+    (ngSubmit)="createReport()">
+
+
+    <!-- REPORT INFORMATION -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Report Information</h2>
+
+        <p>
+          Define the report title, type,
+          mission, author, and current status.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="form-group">
+
+          <label for="title">
+            Report Title
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="title"
+            name="title"
+            type="text"
+            placeholder="Example: Operation Sentinel Readiness Review"
+            [(ngModel)]="report.title"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="code">
+            Report Code
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="code"
+            name="code"
+            type="text"
+            placeholder="Example: RPT-008"
+            [(ngModel)]="report.code"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="type">
+            Report Type
+          </label>
+
+          <select
+            id="type"
+            name="type"
+            [(ngModel)]="report.type">
+
+            <option value="Mission Performance">
+              Mission Performance
+            </option>
+
+            <option value="Readiness">
+              Readiness
+            </option>
+
+            <option value="Risk">
+              Risk
+            </option>
+
+            <option value="Resource">
+              Resource
+            </option>
+
+            <option value="Budget">
+              Budget
+            </option>
+
+            <option value="After Action">
+              After Action
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="status">
+            Status
+          </label>
+
+          <select
+            id="status"
+            name="status"
+            [(ngModel)]="report.status">
+
+            <option value="Draft">
+              Draft
+            </option>
+
+            <option value="Ready">
+              Ready
+            </option>
+
+            <option value="Archived">
+              Archived
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="mission">
+            Mission
+          </label>
+
+          <select
+            id="mission"
+            name="mission"
+            [(ngModel)]="report.missionId">
+
+            <option [ngValue]="null">
+              All Missions / Portfolio
+            </option>
+
+            @for (
+              mission of missions;
+              track mission.id
+            ) {
+
+              <option
+                [ngValue]="mission.id">
+
+                {{ mission.name }}
+                ({{ mission.code }})
+
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="createdBy">
+            Created By
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="createdBy"
+            name="createdBy"
+            type="text"
+            placeholder="Enter report author"
+            [(ngModel)]="report.createdBy"
+            required>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- REPORT PERIOD -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Reporting Period</h2>
+
+        <p>
+          Define the period covered by this report.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="form-group">
+
+          <label for="periodStart">
+            Period Start
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="periodStart"
+            name="periodStart"
+            type="date"
+            [(ngModel)]="report.periodStart"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="periodEnd">
+            Period End
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="periodEnd"
+            name="periodEnd"
+            type="date"
+            [(ngModel)]="report.periodEnd"
+            required>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SCORE -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Performance Score</h2>
+
+        <p>
+          Add an optional performance or readiness score.
+        </p>
+
+      </div>
+
+
+      <div class="score-section">
+
+        <div class="score-header">
+
+          <div>
+
+            <label for="score">
+              Score
+            </label>
+
+            <p>
+              Leave the score blank for reports
+              that do not require one.
+            </p>
+
+          </div>
+
+          <strong>
+            @if (report.score !== null) {
+              {{ report.score }}%
+            } @else {
+              N/A
+            }
+          </strong>
+
+        </div>
+
+
+        <div class="score-controls">
+
+          <input
+            id="score"
+            name="score"
+            type="number"
+            min="0"
+            max="100"
+            placeholder="Example: 85"
+            [(ngModel)]="report.score">
+
+        </div>
+
+
+        @if (report.score !== null) {
+
+          <div class="progress">
+
+            <div
+              class="progress-bar"
+              [class.good]="
+                report.score >= 80
+              "
+              [class.warning]="
+                report.score >= 60 &&
+                report.score < 80
+              "
+              [class.danger]="
+                report.score < 60
+              "
+              [style.width.%]="report.score">
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    </section>
+
+
+    <!-- EXECUTIVE SUMMARY -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Executive Summary</h2>
+
+        <p>
+          Summarize the primary findings,
+          performance, issues, and conclusions.
+        </p>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="summary">
+          Report Summary
+          <span class="required">*</span>
+        </label>
+
+        <textarea
+          id="summary"
+          name="summary"
+          rows="7"
+          maxlength="1000"
+          placeholder="Summarize the report findings and mission performance..."
+          [(ngModel)]="report.summary"
+          required>
+        </textarea>
+
+        <div class="character-count">
+          {{ report.summary.length }} / 1000
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RECOMMENDATIONS -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Recommendations</h2>
+
+        <p>
+          Add recommended actions based on
+          the findings in this report.
+        </p>
+
+      </div>
+
+
+      <div class="recommendation-entry">
+
+        <input
+          type="text"
+          name="recommendation"
+          placeholder="Example: Continue weekly readiness reviews"
+          [(ngModel)]="recommendationText"
+          (keydown.enter)="
+            $event.preventDefault();
+            addRecommendation()
+          ">
+
+        <button
+          type="button"
+          class="add-recommendation-button"
+          (click)="addRecommendation()">
+
+          + Add
+
+        </button>
+
+      </div>
+
+
+      @if (
+        report.recommendations.length > 0
+      ) {
+
+        <div class="recommendation-list">
+
+          @for (
+            recommendation
+              of report.recommendations;
+            track $index
+          ) {
+
+            <div class="recommendation-item">
+
+              <div class="recommendation-number">
+                {{ $index + 1 }}
+              </div>
+
+              <span>
+                {{ recommendation }}
+              </span>
+
+              <button
+                type="button"
+                class="remove-button"
+                (click)="
+                  removeRecommendation($index)
+                ">
+
+                ×
+
+              </button>
+
+            </div>
+
+          }
+
+        </div>
+
+      } @else {
+
+        <div class="empty-recommendations">
+          No recommendations added yet.
+        </div>
+
+      }
+
+    </section>
+
+
+    <!-- ACTIONS -->
+
+    <div class="form-actions">
+
+      <a
+        routerLink="/reports"
+        class="cancel-button">
+        Cancel
+      </a>
+
+      <button
+        type="submit"
+        class="create-button"
+        [disabled]="
+          reportForm.invalid ||
+          isSubmitting
+        ">
+
+        @if (isSubmitting) {
+          Creating Report...
+        } @else {
+          + Create Report
+        }
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

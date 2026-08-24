@@ -1,0 +1,447 @@
+<div class="risks-page">
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+
+    <div class="page-title">
+      <h1>Risks</h1>
+
+      <p>
+        Monitor operational risks, probability,
+        impact, mitigation status, ownership,
+        and escalations.
+      </p>
+    </div>
+
+    <button
+  routerLink="/risks/new"
+  class="primary-button">
+  + Add Risk
+  </button>
+
+  </section>
+
+
+  <!-- SUMMARY -->
+  <section class="summary-grid">
+
+    <article class="summary-card">
+      <span>Total Risks</span>
+
+      <strong>
+        {{ totalRisks }}
+      </strong>
+
+      <p>
+        All tracked risks
+      </p>
+    </article>
+
+
+    <article class="summary-card">
+      <span>Critical</span>
+
+      <strong class="critical-value">
+        {{ criticalRisks }}
+      </strong>
+
+      <p>
+        Immediate attention
+      </p>
+    </article>
+
+
+    <article class="summary-card">
+      <span>High Impact</span>
+
+      <strong class="high-value">
+        {{ highRisks }}
+      </strong>
+
+      <p>
+        Significant exposure
+      </p>
+    </article>
+
+
+    <article class="summary-card">
+      <span>Open</span>
+
+      <strong class="open-value">
+        {{ openRisks }}
+      </strong>
+
+      <p>
+        Active risk items
+      </p>
+    </article>
+
+
+    <article class="summary-card">
+      <span>Resolved</span>
+
+      <strong class="resolved-value">
+        {{ resolvedRisks }}
+      </strong>
+
+      <p>
+        Closed risk items
+      </p>
+    </article>
+
+  </section>
+
+
+  <!-- FILTER BAR -->
+  <section class="toolbar">
+
+    <div class="search-wrapper">
+
+      <span class="search-icon">
+        &#128269;
+      </span>
+
+      <input
+        type="text"
+        placeholder="Search risks, owners, codes, or descriptions..."
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()">
+
+    </div>
+
+
+    <select
+      [(ngModel)]="selectedStatus"
+      (change)="applyFilters()">
+
+      <option value="All">
+        All Statuses
+      </option>
+
+      <option value="Open">
+        Open
+      </option>
+
+      <option value="Mitigating">
+        Mitigating
+      </option>
+
+      <option value="Monitoring">
+        Monitoring
+      </option>
+
+      <option value="Resolved">
+        Resolved
+      </option>
+
+    </select>
+
+
+    <select
+      [(ngModel)]="selectedImpact"
+      (change)="applyFilters()">
+
+      <option value="All">
+        All Impacts
+      </option>
+
+      <option value="Critical">
+        Critical
+      </option>
+
+      <option value="High">
+        High
+      </option>
+
+      <option value="Medium">
+        Medium
+      </option>
+
+      <option value="Low">
+        Low
+      </option>
+
+    </select>
+
+
+    <button
+      type="button"
+      class="clear-button"
+      (click)="clearFilters()">
+
+      Clear
+
+    </button>
+
+  </section>
+
+
+  <!-- RISK REGISTER -->
+  <section class="risk-panel">
+
+    <div class="panel-header">
+
+      <div>
+        <h2>Risk Register</h2>
+
+        <p>
+          {{ filteredRisks.length }}
+          risks shown
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+      <div class="risk-table">
+
+        <div class="table-header">
+
+          <span>Risk</span>
+          <span>Mission</span>
+          <span>Probability</span>
+          <span>Impact</span>
+          <span>Severity</span>
+          <span>Status</span>
+          <span>Owner</span>
+          <span>Actions</span>
+
+        </div>
+
+
+        @for (
+          risk of filteredRisks;
+          track risk.id
+        ) {
+
+          <div class="risk-row">
+
+            <!-- RISK -->
+            <div class="risk-name">
+
+              <div
+                class="risk-icon"
+                [class.critical-icon]="
+                  risk.impact === 'Critical'
+                "
+                [class.high-icon]="
+                  risk.impact === 'High'
+                "
+                [class.medium-icon]="
+                  risk.impact === 'Medium'
+                "
+                [class.low-icon]="
+                  risk.impact === 'Low'
+                ">
+
+                !
+
+              </div>
+
+
+              <div>
+                <strong>
+                  {{ risk.title }}
+                </strong>
+
+                <span>
+                  {{ risk.code }}
+                </span>
+
+                @if (risk.escalated) {
+                  <span class="escalated-label">
+                    Escalated
+                  </span>
+                }
+
+              </div>
+
+            </div>
+
+
+            <!-- MISSION -->
+  <div class="mission-cell">
+
+  <strong>
+    {{ getMissionName(risk.missionId) }}
+  </strong>
+
+  <span>
+    {{ getMissionCode(risk.missionId) }}
+  </span>
+
+</div>
+
+
+            <!-- PROBABILITY -->
+            <span
+              class="probability"
+              [class.probability-high]="
+                risk.probability === 'High'
+              "
+              [class.probability-medium]="
+                risk.probability === 'Medium'
+              "
+              [class.probability-low]="
+                risk.probability === 'Low'
+              ">
+
+              {{ risk.probability }}
+
+            </span>
+
+
+            <!-- IMPACT -->
+            <span
+              class="impact"
+              [class.impact-critical]="
+                risk.impact === 'Critical'
+              "
+              [class.impact-high]="
+                risk.impact === 'High'
+              "
+              [class.impact-medium]="
+                risk.impact === 'Medium'
+              "
+              [class.impact-low]="
+                risk.impact === 'Low'
+              ">
+
+              {{ risk.impact }}
+
+            </span>
+
+
+            <!-- SEVERITY -->
+            <div class="severity-cell">
+
+              <strong>
+                {{ risk.severity }}
+              </strong>
+
+              <div class="severity-bar">
+
+                <div
+                  class="severity-fill"
+                  [class.severity-critical]="
+                    risk.severity >= 10
+                  "
+                  [class.severity-high]="
+                    risk.severity >= 7 &&
+                    risk.severity < 10
+                  "
+                  [class.severity-medium]="
+                    risk.severity >= 4 &&
+                    risk.severity < 7
+                  "
+                  [class.severity-low]="
+                    risk.severity < 4
+                  "
+                  [style.width.%]="
+                    (risk.severity / 12) * 100
+                  ">
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- STATUS -->
+            <span
+              class="status"
+              [class.status-open]="
+                risk.status === 'Open'
+              "
+              [class.status-mitigating]="
+                risk.status === 'Mitigating'
+              "
+              [class.status-monitoring]="
+                risk.status === 'Monitoring'
+              "
+              [class.status-resolved]="
+                risk.status === 'Resolved'
+              ">
+
+              {{ risk.status }}
+
+            </span>
+
+
+            <!-- OWNER -->
+            <span class="owner">
+              {{ risk.owner }}
+            </span>
+
+
+            <!-- ACTIONS -->
+            <div class="actions">
+
+              @if (
+                risk.status !== 'Resolved'
+              ) {
+
+                <button
+                  type="button"
+                  class="action-button"
+                  (click)="resolveRisk(risk.id)">
+
+                  Resolve
+
+                </button>
+
+              }
+
+              <button
+                type="button"
+                class="escalate-button"
+                [class.active]="risk.escalated"
+                (click)="toggleEscalation(risk.id)">
+
+                {{ risk.escalated
+                  ? 'De-escalate'
+                  : 'Escalate'
+                }}
+
+              </button>
+
+            </div>
+
+          </div>
+
+        } @empty {
+
+          <div class="empty-state">
+
+            <div class="empty-icon">
+              !
+            </div>
+
+            <h3>No risks found</h3>
+
+            <p>
+              Try changing your search
+              or filter criteria.
+            </p>
+
+            <button
+              type="button"
+              (click)="clearFilters()">
+
+              Clear Filters
+
+            </button>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

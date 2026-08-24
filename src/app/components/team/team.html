@@ -1,0 +1,470 @@
+<div class="team-page">
+
+  <section class="page-header">
+
+    <div class="page-title">
+      <h1>Team</h1>
+
+      <p>
+        Monitor team assignments, roles, utilization,
+        skills, availability, and mission coverage.
+      </p>
+    </div>
+
+    <button
+    routerLink="/team/new"
+      type="button"
+      class="primary-button">
+      + Add Team Member
+    </button>
+
+  </section>
+
+
+  <section class="summary-grid">
+
+    <article class="summary-card">
+      <span>Total Members</span>
+
+      <strong>
+        {{ totalMembers }}
+      </strong>
+
+      <p>
+        All team members
+      </p>
+    </article>
+
+
+    <article class="summary-card">
+      <span>Available</span>
+
+      <strong class="available-value">
+        {{ availableMembers }}
+      </strong>
+
+      <p>
+        Ready for assignment
+      </p>
+    </article>
+
+
+    <article class="summary-card">
+      <span>Assigned</span>
+
+      <strong class="assigned-value">
+        {{ assignedMembers }}
+      </strong>
+
+      <p>
+        Supporting missions
+      </p>
+    </article>
+
+
+    <article class="summary-card">
+      <span>At Capacity</span>
+
+      <strong class="capacity-value">
+        {{ atCapacityMembers }}
+      </strong>
+
+      <p>
+        High workload
+      </p>
+    </article>
+
+
+    <article class="summary-card">
+      <span>Avg. Utilization</span>
+
+      <strong>
+        {{ averageUtilization }}%
+      </strong>
+
+      <div class="progress">
+
+        <div
+          class="progress-bar"
+          [style.width.%]="averageUtilization">
+        </div>
+
+      </div>
+    </article>
+
+  </section>
+
+
+  <section class="toolbar">
+
+    <div class="search-wrapper">
+
+      <span class="search-icon">
+        &#128269;
+      </span>
+
+      <input
+        type="text"
+        placeholder="Search members, skills, missions, roles, or locations..."
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()">
+
+    </div>
+
+
+    <select
+      [(ngModel)]="selectedRole"
+      (change)="applyFilters()">
+
+      <option value="All">
+        All Roles
+      </option>
+
+      <option value="Mission Lead">
+        Mission Lead
+      </option>
+
+      <option value="Operations">
+        Operations
+      </option>
+
+      <option value="Engineering">
+        Engineering
+      </option>
+
+      <option value="Security">
+        Security
+      </option>
+
+      <option value="Analyst">
+        Analyst
+      </option>
+
+      <option value="Program Manager">
+        Program Manager
+      </option>
+
+    </select>
+
+
+    <select
+      [(ngModel)]="selectedStatus"
+      (change)="applyFilters()">
+
+      <option value="All">
+        All Statuses
+      </option>
+
+      <option value="Available">
+        Available
+      </option>
+
+      <option value="Assigned">
+        Assigned
+      </option>
+
+      <option value="At Capacity">
+        At Capacity
+      </option>
+
+      <option value="Unavailable">
+        Unavailable
+      </option>
+
+    </select>
+
+
+    <button
+      type="button"
+      class="clear-button"
+      (click)="clearFilters()">
+
+      Clear
+
+    </button>
+
+  </section>
+
+
+  <section class="team-grid">
+
+    @for (
+      member of filteredMembers;
+      track member.id
+    ) {
+
+      <article class="team-card">
+
+        <div class="member-header">
+
+          <div class="member-profile">
+
+      <div class="avatar">
+  {{ getInitials(member.name) }}
+</div>
+
+            <div>
+
+              <span class="employee-id">
+                {{ member.employeeId }}
+              </span>
+
+              <h2>
+                {{ member.name }}
+              </h2>
+
+              <p>
+                {{ member.role }}
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <span
+            class="status"
+            [class.status-available]="
+              member.status === 'Available'
+            "
+            [class.status-assigned]="
+              member.status === 'Assigned'
+            "
+            [class.status-capacity]="
+              member.status === 'At Capacity'
+            "
+            [class.status-unavailable]="
+              member.status === 'Unavailable'
+            ">
+
+            {{ member.status }}
+
+          </span>
+
+        </div>
+
+
+        <div class="contact-grid">
+
+          <div>
+            <span>Email</span>
+            <strong>
+              {{ member.email }}
+            </strong>
+          </div>
+
+          <div>
+            <span>Phone</span>
+            <strong>
+              {{ member.phone }}
+            </strong>
+          </div>
+
+          <div>
+            <span>Location</span>
+            <strong>
+              {{ member.location }}
+            </strong>
+          </div>
+
+          <div>
+            <span>Capacity</span>
+            <strong>
+              {{ member.capacity }}%
+            </strong>
+          </div>
+
+        </div>
+
+
+        <div class="utilization-section">
+
+          <div class="utilization-header">
+
+            <span>
+              Utilization
+            </span>
+
+            <strong>
+              {{ member.utilization }}%
+            </strong>
+
+          </div>
+
+          <div class="progress">
+
+            <div
+              class="progress-bar"
+              [class.good]="
+                getUtilizationClass(
+                  member.utilization
+                ) === 'good'
+              "
+              [class.warning]="
+                getUtilizationClass(
+                  member.utilization
+                ) === 'warning'
+              "
+              [class.danger]="
+                getUtilizationClass(
+                  member.utilization
+                ) === 'danger'
+              "
+              [style.width.%]="
+                member.utilization
+              ">
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="skills-section">
+
+          <span class="section-label">
+            Skills
+          </span>
+
+          <div class="skills-list">
+
+            @for (
+              skill of member.skills;
+              track skill
+            ) {
+
+              <span class="skill">
+                {{ skill }}
+              </span>
+
+            }
+
+          </div>
+
+        </div>
+
+
+        <div class="missions-section">
+
+          <span class="section-label">
+            Mission Assignments
+          </span>
+
+          @if (
+            member.missionIds.length > 0
+          ) {
+
+            <div class="mission-list">
+
+              @for (
+                missionId of member.missionIds;
+                track missionId
+              ) {
+
+                <div class="mission">
+
+                  <div class="mission-icon">
+                    M
+                  </div>
+
+                  <div>
+                    <strong>
+                      {{ getMissionName(missionId) }}
+                    </strong>
+
+                    <span>
+                      {{ getMissionCode(missionId) }}
+                    </span>
+                  </div>
+
+                </div>
+
+              }
+
+            </div>
+
+          } @else {
+
+            <div class="no-missions">
+              Available for mission assignment
+            </div>
+
+          }
+
+        </div>
+
+
+        <div class="card-footer">
+
+          <div class="last-updated">
+
+            <span>Last Updated</span>
+
+            <strong>
+              {{ member.lastUpdated | date:'MMM d, y' }}
+            </strong>
+
+          </div>
+
+          <div class="actions">
+
+            <button
+              type="button"
+              class="secondary-button"
+               [routerLink]="[
+    '/team',
+    member.id,
+    'edit'
+  ]">
+
+              Edit
+
+            </button>
+
+            <button
+             [routerLink]="[
+    '/team',
+    member.id
+  ]"
+              type="button"
+              class="view-button">
+
+              View Profile →
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    } @empty {
+
+      <div class="empty-state">
+
+        <div class="empty-icon">
+          ♙
+        </div>
+
+        <h3>No team members found</h3>
+
+        <p>
+          Try changing your search or filters.
+        </p>
+
+        <button
+          type="button"
+          (click)="clearFilters()">
+
+          Clear Filters
+
+        </button>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

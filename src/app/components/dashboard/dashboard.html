@@ -1,0 +1,390 @@
+<div class="dashboard">
+  <div class="page-title">
+<h1>Dashboard</h1>
+  <p>Monitor mission readiness and operational performance</p>
+  </div>
+  
+  <!-- KPI CARDS -->
+  <section class="kpi-grid">
+
+    <div class="kpi-card">
+      <span class="kpi-label">
+        Active Missions
+      </span>
+
+      <h2>
+        {{ summary?.activeMissions ?? 0 }}
+      </h2>
+
+      <p>
+        Current active operations
+      </p>
+    </div>
+
+
+    <div class="kpi-card">
+      <span class="kpi-label">
+        Overall Readiness
+      </span>
+
+      <h2>
+        {{ summary?.readinessScore ?? 0 }}%
+      </h2>
+
+      <div class="progress">
+        <div
+          class="progress-bar ready"
+          [style.width.%]="
+            summary?.readinessScore ?? 0
+          ">
+        </div>
+      </div>
+    </div>
+
+
+    <div class="kpi-card">
+      <span class="kpi-label">
+        Critical Risks
+      </span>
+
+      <h2 class="danger">
+        {{ summary?.criticalRisks ?? 0 }}
+      </h2>
+
+      <p class="danger">
+        Requires attention
+      </p>
+    </div>
+
+
+    <div class="kpi-card">
+      <span class="kpi-label">
+        Staffing Coverage
+      </span>
+
+      <h2>
+        {{ summary?.staffingCoverage ?? 0 }}%
+      </h2>
+
+      <div class="progress">
+        <div
+          class="progress-bar staffing"
+          [style.width.%]="
+            summary?.staffingCoverage ?? 0
+          ">
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- MIDDLE -->
+  <section class="dashboard-grid">
+
+    <!-- MISSION READINESS -->
+    <div class="panel">
+
+      <div class="panel-header">
+
+        <div>
+          <h3>Mission Readiness</h3>
+
+          <p>
+            Current readiness across active missions
+          </p>
+        </div>
+
+      </div>
+
+
+      @for (
+        mission of readiness;
+        track mission.missionName
+      ) {
+
+        <div class="mission-row">
+
+          <div class="mission-name">
+
+            <div class="mission-icon">
+              {{ mission.missionName.charAt(0) }}
+            </div>
+
+            <div>
+              <strong>
+                {{ mission.missionName }}
+              </strong>
+
+              <small>
+                Operational Mission
+              </small>
+            </div>
+
+          </div>
+
+
+          <div class="mission-progress">
+
+            <div class="progress-info">
+
+              <span>
+                Readiness
+              </span>
+
+              <strong>
+                {{ mission.readiness }}%
+              </strong>
+
+            </div>
+
+
+            <div class="progress">
+
+              <div
+                class="progress-bar"
+                [class.ready]="
+                  mission.status === 'Ready'
+                "
+                [class.risk]="
+                  mission.status === 'At Risk'
+                "
+                [class.critical]="
+                  mission.status === 'Critical'
+                "
+                [style.width.%]="mission.readiness">
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <span
+            class="status"
+            [class.status-ready]="
+              mission.status === 'Ready'
+            "
+            [class.status-risk]="
+              mission.status === 'At Risk'
+            "
+            [class.status-critical]="
+              mission.status === 'Critical'
+            ">
+
+            {{ mission.status }}
+
+          </span>
+
+        </div>
+
+      } @empty {
+
+        <div class="empty-state">
+          No active missions available.
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- CRITICAL RISKS -->
+    <div class="panel">
+
+      <div class="panel-header">
+
+        <div>
+          <h3>Critical Risks</h3>
+          <p>Items requiring attention</p>
+        </div>
+
+        <span class="risk-count">
+          {{ risks.length }}
+        </span>
+
+      </div>
+
+
+      <div class="risk-list">
+
+        @for (risk of risks; track risk.id) {
+
+          <div class="risk-item">
+
+            <div class="risk-line"></div>
+
+            <div class="risk-content">
+
+              <strong>
+                {{ risk.title }}
+              </strong>
+
+              <span>
+                {{ risk.mission }}
+              </span>
+
+              <div class="risk-footer">
+
+              <span class="risk-severity critical">
+  {{ risk.severity }}
+</span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- BOTTOM -->
+  <section class="bottom-grid">
+
+    <!-- MILESTONES -->
+    <div class="panel">
+
+      <div class="panel-header">
+        <div>
+          <h3>Upcoming Milestones</h3>
+
+          <p>
+            Key deadlines and mission events
+          </p>
+        </div>
+      </div>
+
+
+      <div class="table-header">
+
+        <span>Milestone</span>
+        <span>Mission</span>
+        <span>Due Date</span>
+        <span>Status</span>
+
+      </div>
+
+
+      @for (
+        milestone of milestones;
+        track milestone.id
+      ) {
+
+        <div class="milestone-row">
+
+          <strong>
+            {{ milestone.title }}
+          </strong>
+
+          <span>
+            {{ milestone.mission }}
+          </span>
+
+          <span>
+            {{ milestone.dueDate | date:'MMM d, y' }}
+          </span>
+
+      <span
+  class="status"
+  [class.status-upcoming]="
+    milestone.status === 'Upcoming'
+  "
+  [class.status-risk]="
+    milestone.status === 'Due Soon'
+  ">
+
+  {{ milestone.status }}
+
+</span>
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- READINESS OVERVIEW -->
+    <div class="panel readiness-overview">
+
+      <div class="panel-header">
+
+        <div>
+          <h3>Readiness Overview</h3>
+
+          <p>
+            Mission portfolio status
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="donut-wrapper">
+
+        <div
+          class="donut"
+          [style.--score]="
+            summary?.readinessScore ?? 0
+          ">
+
+          <div class="donut-center">
+
+            <strong>
+              {{ summary?.readinessScore ?? 0 }}%
+            </strong>
+
+            <span>
+              Overall
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="legend">
+
+        <div class="legend-row">
+          <span class="dot ready-dot"></span>
+          <span>Ready</span>
+
+          <strong>
+            {{ readyCount }}
+          </strong>
+        </div>
+
+        <div class="legend-row">
+          <span class="dot risk-dot"></span>
+          <span>At Risk</span>
+
+          <strong>
+            {{ atRiskCount }}
+          </strong>
+        </div>
+
+        <div class="legend-row">
+          <span class="dot critical-dot"></span>
+          <span>Critical</span>
+
+          <strong>
+            {{ criticalCount }}
+          </strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

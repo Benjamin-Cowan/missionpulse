@@ -1,0 +1,490 @@
+<div class="new-mission-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+
+    <div class="header-content">
+
+      <a
+        routerLink="/missions"
+        class="back-link">
+        ← Back to Missions
+      </a>
+
+      <h1>New Mission</h1>
+
+      <p>
+        Create a new mission and define its operational
+        details, ownership, schedule, readiness, and staffing.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- FORM -->
+  <form
+    #missionForm="ngForm"
+    (ngSubmit)="createMission()">
+
+
+    <!-- =========================
+         MISSION INFORMATION
+    ========================== -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Mission Information</h2>
+
+        <p>
+          Enter the primary information for this mission.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+
+        <!-- MISSION NAME -->
+
+        <div class="form-group">
+
+          <label for="name">
+            Mission Name
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="Example: Operation Vanguard"
+            [(ngModel)]="mission.name"
+            required>
+
+        </div>
+
+
+        <!-- MISSION CODE -->
+
+        <div class="form-group">
+
+          <label for="code">
+            Mission Code
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="code"
+            name="code"
+            type="text"
+            placeholder="Example: MSN-009"
+            [(ngModel)]="mission.code"
+            required>
+
+        </div>
+
+
+        <!-- OWNER -->
+
+        <div class="form-group">
+
+          <label for="owner">
+            Mission Owner
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="owner"
+            name="owner"
+            type="text"
+            placeholder="Enter mission owner"
+            [(ngModel)]="mission.owner"
+            required>
+
+        </div>
+
+
+        <!-- LOCATION -->
+
+        <div class="form-group">
+
+          <label for="location">
+            Location
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="location"
+            name="location"
+            type="text"
+            placeholder="Example: Arlington, VA"
+            [(ngModel)]="mission.location"
+            required>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="form-group">
+
+          <label for="status">
+            Mission Status
+          </label>
+
+          <select
+            id="status"
+            name="status"
+            [(ngModel)]="mission.status">
+
+            <option value="Planning">
+              Planning
+            </option>
+
+            <option value="Active">
+              Active
+            </option>
+
+            <option value="At Risk">
+              At Risk
+            </option>
+
+            <option value="Completed">
+              Completed
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- PRIORITY -->
+
+        <div class="form-group">
+
+          <label for="priority">
+            Priority
+          </label>
+
+          <select
+            id="priority"
+            name="priority"
+            [(ngModel)]="mission.priority">
+
+            <option value="Low">
+              Low
+            </option>
+
+            <option value="Medium">
+              Medium
+            </option>
+
+            <option value="High">
+              High
+            </option>
+
+            <option value="Critical">
+              Critical
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         SCHEDULE
+    ========================== -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Mission Schedule</h2>
+
+        <p>
+          Define the planned mission timeline.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+
+        <!-- START DATE -->
+
+        <div class="form-group">
+
+          <label for="startDate">
+            Start Date
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="startDate"
+            name="startDate"
+            type="date"
+            [(ngModel)]="mission.startDate"
+            required>
+
+        </div>
+
+
+        <!-- END DATE -->
+
+        <div class="form-group">
+
+          <label for="endDate">
+            End Date
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="endDate"
+            name="endDate"
+            type="date"
+            [(ngModel)]="mission.endDate"
+            required>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         OPERATIONAL DETAILS
+    ========================== -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Operational Details</h2>
+
+        <p>
+          Define readiness, staffing, and budget
+          for the mission.
+        </p>
+
+      </div>
+
+
+      <div class="form-grid">
+
+
+        <!-- TEAM SIZE -->
+
+        <div class="form-group">
+
+          <label for="teamSize">
+            Team Size
+          </label>
+
+          <input
+            id="teamSize"
+            name="teamSize"
+            type="number"
+            min="0"
+            placeholder="0"
+            [(ngModel)]="mission.teamSize">
+
+        </div>
+
+
+        <!-- BUDGET -->
+
+        <div class="form-group">
+
+          <label for="budget">
+            Budget
+          </label>
+
+          <div class="money-input">
+
+            <span class="money-symbol">
+              $
+            </span>
+
+            <input
+              id="budget"
+              name="budget"
+              type="number"
+              min="0"
+              step="1000"
+              placeholder="500000"
+              [(ngModel)]="mission.budget">
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- READINESS -->
+
+      <div class="readiness-section">
+
+        <div class="range-header">
+
+          <div>
+
+            <label for="readiness">
+              Mission Readiness
+            </label>
+
+            <p>
+              Estimate the mission's current
+              operational readiness.
+            </p>
+
+          </div>
+
+          <div class="readiness-value">
+            {{ mission.readiness }}%
+          </div>
+
+        </div>
+
+
+        <input
+          id="readiness"
+          name="readiness"
+          class="readiness-slider"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          [(ngModel)]="mission.readiness">
+
+
+        <div class="range-labels">
+
+          <span>
+            0%
+          </span>
+
+          <span>
+            25%
+          </span>
+
+          <span>
+            50%
+          </span>
+
+          <span>
+            75%
+          </span>
+
+          <span>
+            100%
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         DESCRIPTION
+    ========================== -->
+
+    <section class="form-card">
+
+      <div class="card-header">
+
+        <h2>Mission Description</h2>
+
+        <p>
+          Describe the mission objectives,
+          scope, and operational goals.
+        </p>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="description">
+          Description
+        </label>
+
+        <textarea
+          id="description"
+          name="description"
+          rows="6"
+          maxlength="500"
+          placeholder="Describe the mission objectives, scope, and operational goals..."
+          [(ngModel)]="mission.description">
+        </textarea>
+
+
+        <div class="character-count">
+
+          {{ mission.description.length }} / 500
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         ACTIONS
+    ========================== -->
+
+    <div class="form-actions">
+
+      <a
+        routerLink="/missions"
+        class="cancel-button">
+
+        Cancel
+
+      </a>
+
+
+      <button
+        type="submit"
+        class="create-button"
+        [disabled]="
+          missionForm.invalid ||
+          isSubmitting
+        ">
+
+        @if (isSubmitting) {
+
+          Creating Mission...
+
+        } @else {
+
+          <span class="button-plus">
+            +
+          </span>
+
+          Create Mission
+
+        }
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

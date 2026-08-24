@@ -1,0 +1,482 @@
+<div class="timeline-page">
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+
+    <div class="page-title">
+      <h1>Timeline</h1>
+
+      <p>
+        Track mission milestones, reviews,
+        deployments, deadlines, and operational events.
+      </p>
+    </div>
+
+    <button
+      routerLink="/timeline/new"
+      type="button"
+      class="primary-button">
+      + Add Event
+    </button>
+
+  </section>
+
+
+  <!-- SUMMARY -->
+  <section class="summary-grid">
+
+    <article class="summary-card">
+      <span>Total Events</span>
+
+      <strong>
+        {{ totalEvents }}
+      </strong>
+
+      <p>
+        All timeline activity
+      </p>
+    </article>
+
+
+    <article class="summary-card">
+      <span>Upcoming</span>
+
+      <strong class="upcoming-value">
+        {{ upcomingEvents }}
+      </strong>
+
+      <p>
+        Planned mission events
+      </p>
+    </article>
+
+
+    <article class="summary-card">
+      <span>Due Soon</span>
+
+      <strong class="due-value">
+        {{ dueSoonEvents }}
+      </strong>
+
+      <p>
+        Requires near-term attention
+      </p>
+    </article>
+
+
+    <article class="summary-card">
+      <span>Delayed</span>
+
+      <strong class="delayed-value">
+        {{ delayedEvents }}
+      </strong>
+
+      <p>
+        Schedule exceptions
+      </p>
+    </article>
+
+
+    <article class="summary-card">
+      <span>Completed</span>
+
+      <strong class="completed-value">
+        {{ completedEvents }}
+      </strong>
+
+      <p>
+        Finished events
+      </p>
+    </article>
+
+  </section>
+
+
+  <!-- FILTERS -->
+  <section class="toolbar">
+
+    <div class="search-wrapper">
+
+      <span class="search-icon">
+        &#128269;
+      </span>
+
+      <input
+        type="text"
+        placeholder="Search events, missions, owners, or locations..."
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()">
+
+    </div>
+
+
+    <select
+      [(ngModel)]="selectedType"
+      (change)="applyFilters()">
+
+      <option value="All">
+        All Types
+      </option>
+
+      <option value="Milestone">
+        Milestone
+      </option>
+
+      <option value="Review">
+        Review
+      </option>
+
+      <option value="Deployment">
+        Deployment
+      </option>
+
+      <option value="Deadline">
+        Deadline
+      </option>
+
+      <option value="Meeting">
+        Meeting
+      </option>
+
+    </select>
+
+
+    <select
+      [(ngModel)]="selectedStatus"
+      (change)="applyFilters()">
+
+      <option value="All">
+        All Statuses
+      </option>
+
+      <option value="Upcoming">
+        Upcoming
+      </option>
+
+      <option value="Due Soon">
+        Due Soon
+      </option>
+
+      <option value="Completed">
+        Completed
+      </option>
+
+      <option value="Delayed">
+        Delayed
+      </option>
+
+      <option value="Cancelled">
+        Cancelled
+      </option>
+
+    </select>
+
+
+    <button
+      type="button"
+      class="clear-button"
+      (click)="clearFilters()">
+
+      Clear
+
+    </button>
+
+  </section>
+
+
+  <!-- TIMELINE -->
+  <section class="timeline-panel">
+
+    <div class="panel-header">
+
+      <div>
+        <h2>Mission Timeline</h2>
+
+        <p>
+          {{ filteredEvents.length }}
+          events shown
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="timeline-list">
+
+      @for (
+        event of filteredEvents;
+        track event.id
+      ) {
+
+        <article class="timeline-item">
+
+          <!-- DATE -->
+          <div class="event-date">
+
+            <span>
+              {{ event.startDate | date:'MMM' }}
+            </span>
+
+            <strong>
+              {{ event.startDate | date:'d' }}
+            </strong>
+
+            <small>
+              {{ event.startDate | date:'y' }}
+            </small>
+
+          </div>
+
+
+          <!-- TIMELINE MARKER -->
+          <div class="timeline-marker-column">
+
+            <div
+              class="timeline-marker"
+              [class.marker-milestone]="
+                event.type === 'Milestone'
+              "
+              [class.marker-review]="
+                event.type === 'Review'
+              "
+              [class.marker-deployment]="
+                event.type === 'Deployment'
+              "
+              [class.marker-deadline]="
+                event.type === 'Deadline'
+              "
+              [class.marker-meeting]="
+                event.type === 'Meeting'
+              ">
+            </div>
+
+            <div class="timeline-line"></div>
+
+          </div>
+
+
+          <!-- EVENT -->
+          <div class="event-content">
+
+            <div class="event-top">
+
+              <div>
+
+                <div class="event-meta">
+
+                  <span class="event-code">
+                    {{ event.code }}
+                  </span>
+
+                  <span
+                    class="event-type"
+                    [class.type-milestone]="
+                      event.type === 'Milestone'
+                    "
+                    [class.type-review]="
+                      event.type === 'Review'
+                    "
+                    [class.type-deployment]="
+                      event.type === 'Deployment'
+                    "
+                    [class.type-deadline]="
+                      event.type === 'Deadline'
+                    "
+                    [class.type-meeting]="
+                      event.type === 'Meeting'
+                    ">
+
+                    {{ event.type }}
+
+                  </span>
+
+                </div>
+
+                <h3>
+                  {{ event.title }}
+                </h3>
+
+              </div>
+
+
+              <span
+                class="status"
+                [class.status-upcoming]="
+                  event.status === 'Upcoming'
+                "
+                [class.status-due]="
+                  event.status === 'Due Soon'
+                "
+                [class.status-delayed]="
+                  event.status === 'Delayed'
+                "
+                [class.status-completed]="
+                  event.status === 'Completed'
+                "
+                [class.status-cancelled]="
+                  event.status === 'Cancelled'
+                ">
+
+                {{ event.status }}
+
+              </span>
+
+            </div>
+
+
+            <p class="description">
+              {{ event.description }}
+            </p>
+
+
+            <!-- DETAILS -->
+            <div class="event-details">
+
+              <div>
+                <span>Mission</span>
+
+                <strong>
+                  {{ getMissionName(event.missionId) }}
+                </strong>
+
+                <small>
+                  {{ getMissionCode(event.missionId) }}
+                </small>
+              </div>
+
+
+              <div>
+                <span>Owner</span>
+
+                <strong>
+                  {{ event.owner }}
+                </strong>
+              </div>
+
+
+              <div>
+                <span>Location</span>
+
+                <strong>
+                  {{ event.location }}
+                </strong>
+              </div>
+
+
+              <div>
+                <span>Priority</span>
+
+                <strong
+                  class="priority"
+                  [class.priority-critical]="
+                    event.priority === 'Critical'
+                  "
+                  [class.priority-high]="
+                    event.priority === 'High'
+                  "
+                  [class.priority-medium]="
+                    event.priority === 'Medium'
+                  "
+                  [class.priority-low]="
+                    event.priority === 'Low'
+                  ">
+
+                  {{ event.priority }}
+
+                </strong>
+              </div>
+
+            </div>
+
+
+            <!-- DATE RANGE -->
+            @if (
+              event.startDate !== event.endDate
+            ) {
+
+              <div class="date-range">
+
+                {{ event.startDate | date:'MMM d, y' }}
+
+                <span>→</span>
+
+                {{ event.endDate | date:'MMM d, y' }}
+
+              </div>
+
+            }
+
+
+            <!-- ACTIONS -->
+            <div class="event-actions">
+
+              @if (
+                event.status !== 'Completed' &&
+                event.status !== 'Cancelled'
+              ) {
+
+                <button
+                  type="button"
+                  class="complete-button"
+                  (click)="completeEvent(event.id)">
+
+                  Mark Complete
+
+                </button>
+
+              }
+
+
+              @if (
+                event.status !== 'Delayed' &&
+                event.status !== 'Completed'
+              ) {
+
+                <button
+                  type="button"
+                  class="delay-button"
+                  (click)="delayEvent(event.id)">
+
+                  Mark Delayed
+
+                </button>
+
+              }
+
+            </div>
+
+          </div>
+
+        </article>
+
+      } @empty {
+
+        <div class="empty-state">
+
+          <div class="empty-icon">
+            ◷
+          </div>
+
+          <h3>No timeline events found</h3>
+
+          <p>
+            Try changing your search or filters.
+          </p>
+
+          <button
+            type="button"
+            (click)="clearFilters()">
+
+            Clear Filters
+
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+</div>

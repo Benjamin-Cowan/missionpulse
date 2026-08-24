@@ -1,0 +1,103 @@
+<header class="topbar">
+
+  <!-- LEFT -->
+
+  <div class="topbar-left">
+
+   
+
+  </div>
+
+
+  <!-- RIGHT -->
+
+  <div class="topbar-right">
+
+
+
+    <!-- USER -->
+
+<div class="user-menu-wrapper">
+
+  <div
+    class="user-section"
+    role="button"
+    tabindex="0"
+    (click)="toggleUserMenu($event)"
+    (keydown.enter)="toggleUserMenu($event)">
+
+    <div class="user-avatar">
+      BC
+    </div>
+
+    <div class="user-info">
+      <span class="user-name">
+        Benjamin Cowan
+      </span>
+
+      <span class="user-role">
+        Mission Administrator
+      </span>
+    </div>
+
+  </div>
+
+
+  @if (showUserMenu) {
+
+    <div
+      class="user-dropdown"
+      (click)="$event.stopPropagation()">
+
+      
+
+
+      <div class="dropdown-divider"></div>
+
+
+      <!-- HELP -->
+
+      <a
+        routerLink="/help"
+        class="dropdown-item"
+        (click)="closeUserMenu()">
+
+        <span class="dropdown-icon help-icon">
+          ?
+        </span>
+
+        <div>
+          <strong>Help</strong>
+          <span>Help & support</span>
+        </div>
+
+      </a>
+
+
+      <!-- SIGN OUT -->
+
+      <button
+        type="button"
+        class="dropdown-item signout-item"
+        (click)="logout()">
+
+        <span class="dropdown-icon signout-icon">
+          ↪
+        </span>
+
+        <div>
+          <strong>Sign Out</strong>
+          <span>End your session</span>
+        </div>
+
+      </button>
+
+    </div>
+
+  }
+
+</div>
+
+  </div>
+
+</header>

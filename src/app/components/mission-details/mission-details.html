@@ -1,0 +1,271 @@
+<div class="mission-details-page">
+
+  @if (mission) {
+
+    <section class="page-header">
+
+      <div>
+
+        <a
+          routerLink="/missions"
+          class="back-link">
+          ← Back to Missions
+        </a>
+
+        <div class="title-row">
+
+          <div>
+
+            <span class="mission-code">
+              {{ mission.code }}
+            </span>
+
+            <h1>
+              {{ mission.name }}
+            </h1>
+
+            <p>
+              {{ mission.description }}
+            </p>
+
+          </div>
+
+          <span
+            class="status"
+            [class.status-planning]="
+              mission.status === 'Planning'
+            "
+            [class.status-active]="
+              mission.status === 'Active'
+            "
+            [class.status-risk]="
+              mission.status === 'At Risk'
+            "
+            [class.status-completed]="
+              mission.status === 'Completed'
+            ">
+
+            {{ mission.status }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+      <a
+        class="edit-button"
+        [routerLink]="[
+          '/missions',
+          mission.id,
+          'edit'
+        ]">
+        Edit Mission
+      </a>
+
+    </section>
+
+
+    <section class="summary-grid">
+
+      <article class="summary-card">
+        <span>Readiness</span>
+
+        <strong>
+          {{ mission.readiness }}%
+        </strong>
+      </article>
+
+      <article class="summary-card">
+        <span>Priority</span>
+
+        <strong
+          [class.priority-critical]="
+            mission.priority === 'Critical'
+          "
+          [class.priority-high]="
+            mission.priority === 'High'
+          "
+          [class.priority-medium]="
+            mission.priority === 'Medium'
+          "
+          [class.priority-low]="
+            mission.priority === 'Low'
+          ">
+
+          {{ mission.priority }}
+
+        </strong>
+      </article>
+
+      <article class="summary-card">
+        <span>Team Size</span>
+
+        <strong>
+          {{ mission.teamSize }}
+        </strong>
+      </article>
+
+      <article class="summary-card">
+        <span>Budget</span>
+
+        <strong>
+          {{
+            mission.budget
+              | currency:'USD':'symbol':'1.0-0'
+          }}
+        </strong>
+      </article>
+
+    </section>
+
+
+    <section class="details-grid">
+
+      <article class="panel">
+
+        <div class="panel-header">
+          <h2>Mission Overview</h2>
+        </div>
+
+        <div class="details-list">
+
+          <div class="detail-row">
+            <span>Owner</span>
+
+            <strong>
+              {{ mission.owner }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Location</span>
+
+            <strong>
+              {{ mission.location }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Status</span>
+
+            <strong>
+              {{ mission.status }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Priority</span>
+
+            <strong>
+              {{ mission.priority }}
+            </strong>
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <article class="panel">
+
+        <div class="panel-header">
+          <h2>Schedule</h2>
+        </div>
+
+        <div class="details-list">
+
+          <div class="detail-row">
+            <span>Start Date</span>
+
+            <strong>
+              {{
+                mission.startDate
+                  | date:'MMM d, y'
+              }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Target Completion</span>
+
+            <strong>
+              {{
+                mission.endDate
+                  | date:'MMM d, y'
+              }}
+            </strong>
+          </div>
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <section class="panel readiness-panel">
+
+      <div class="panel-header">
+
+        <div>
+          <h2>Mission Readiness</h2>
+
+          <p>
+            Current operational readiness score.
+          </p>
+        </div>
+
+        <strong class="readiness-value">
+          {{ mission.readiness }}%
+        </strong>
+
+      </div>
+
+      <div class="readiness-content">
+
+        <div class="progress">
+
+          <div
+            class="progress-bar"
+            [class.progress-good]="
+              mission.readiness >= 80
+            "
+            [class.progress-warning]="
+              mission.readiness >= 60 &&
+              mission.readiness < 80
+            "
+            [class.progress-danger]="
+              mission.readiness < 60
+            "
+            [style.width.%]="
+              mission.readiness
+            ">
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="panel description-panel">
+
+      <div class="panel-header">
+        <h2>Mission Description</h2>
+      </div>
+
+      <div class="description-content">
+
+        <p>
+          {{ mission.description }}
+        </p>
+
+      </div>
+
+    </section>
+
+  }
+
+</div>

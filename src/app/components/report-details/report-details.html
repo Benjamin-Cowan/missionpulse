@@ -1,0 +1,353 @@
+<div class="report-details-page">
+
+  @if (report) {
+
+    <section class="page-header">
+
+      <div>
+
+        <a
+          routerLink="/reports"
+          class="back-link">
+          ← Back to Reports
+        </a>
+
+        <div class="report-heading">
+
+          <div>
+
+            <div class="report-meta">
+
+              <span class="report-code">
+                {{ report.code }}
+              </span>
+
+              <span class="type-badge">
+                {{ report.type }}
+              </span>
+
+            </div>
+
+            <h1>
+              {{ report.title }}
+            </h1>
+
+            <p>
+              {{ report.summary }}
+            </p>
+
+          </div>
+
+
+          <span
+            class="status"
+            [class.status-ready]="
+              report.status === 'Ready'
+            "
+            [class.status-draft]="
+              report.status === 'Draft'
+            "
+            [class.status-archived]="
+              report.status === 'Archived'
+            ">
+
+            {{ report.status }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <section class="summary-grid">
+
+      <article class="summary-card">
+
+        <span>
+          Mission
+        </span>
+
+        <strong>
+          {{ getMissionName(report.missionId) }}
+        </strong>
+
+        <small>
+          {{ getMissionCode(report.missionId) }}
+        </small>
+
+      </article>
+
+
+      <article class="summary-card">
+
+        <span>
+          Report Type
+        </span>
+
+        <strong>
+          {{ report.type }}
+        </strong>
+
+      </article>
+
+
+      <article class="summary-card">
+
+        <span>
+          Created By
+        </span>
+
+        <strong>
+          {{ report.createdBy }}
+        </strong>
+
+      </article>
+
+
+      <article class="summary-card">
+
+        <span>
+          Performance Score
+        </span>
+
+        <strong>
+          @if (report.score !== null) {
+            {{ report.score }}%
+          } @else {
+            N/A
+          }
+        </strong>
+
+      </article>
+
+    </section>
+
+
+    <!-- REPORT INFORMATION -->
+
+    <section class="details-grid">
+
+      <article class="panel">
+
+        <div class="panel-header">
+          <h2>Report Details</h2>
+        </div>
+
+        <div class="detail-list">
+
+          <div class="detail-row">
+
+            <span>Status</span>
+
+            <strong>
+              {{ report.status }}
+            </strong>
+
+          </div>
+
+
+          <div class="detail-row">
+
+            <span>Mission</span>
+
+            <strong>
+              {{ getMissionName(report.missionId) }}
+            </strong>
+
+          </div>
+
+
+          <div class="detail-row">
+
+            <span>Created Date</span>
+
+            <strong>
+              {{ report.createdDate | date:'MMM d, y' }}
+            </strong>
+
+          </div>
+
+
+          <div class="detail-row">
+
+            <span>Last Updated</span>
+
+            <strong>
+              {{ report.updatedDate | date:'MMM d, y' }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <article class="panel">
+
+        <div class="panel-header">
+          <h2>Reporting Period</h2>
+        </div>
+
+        <div class="detail-list">
+
+          <div class="detail-row">
+
+            <span>Period Start</span>
+
+            <strong>
+              {{ report.periodStart | date:'MMM d, y' }}
+            </strong>
+
+          </div>
+
+
+          <div class="detail-row">
+
+            <span>Period End</span>
+
+            <strong>
+              {{ report.periodEnd | date:'MMM d, y' }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- SCORE -->
+
+    @if (report.score !== null) {
+
+      <section class="panel score-panel">
+
+        <div class="panel-header">
+
+          <div>
+
+            <h2>Performance Score</h2>
+
+            <p>
+              Reported performance or readiness score.
+            </p>
+
+          </div>
+
+          <strong class="score-value">
+            {{ report.score }}%
+          </strong>
+
+        </div>
+
+
+        <div class="score-content">
+
+          <div class="progress">
+
+            <div
+              class="progress-bar"
+              [class.good]="
+                report.score >= 80
+              "
+              [class.warning]="
+                report.score >= 60 &&
+                report.score < 80
+              "
+              [class.danger]="
+                report.score < 60
+              "
+              [style.width.%]="report.score">
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    }
+
+
+    <!-- EXECUTIVE SUMMARY -->
+
+    <section class="panel summary-panel">
+
+      <div class="panel-header">
+
+        <h2>Executive Summary</h2>
+
+      </div>
+
+      <div class="content">
+
+        <p>
+          {{ report.summary }}
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- RECOMMENDATIONS -->
+
+    <section class="panel recommendations-panel">
+
+      <div class="panel-header">
+
+        <div>
+
+          <h2>Recommendations</h2>
+
+          <p>
+            Recommended actions from this report.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="recommendations">
+
+        @for (
+          recommendation of report.recommendations;
+          track $index
+        ) {
+
+          <div class="recommendation">
+
+            <span class="recommendation-number">
+              {{ $index + 1 }}
+            </span>
+
+            <p>
+              {{ recommendation }}
+            </p>
+
+          </div>
+
+        } @empty {
+
+          <p class="no-recommendations">
+            No recommendations were added to this report.
+          </p>
+
+        }
+
+      </div>
+
+    </section>
+
+  }
+
+</div>

@@ -1,0 +1,324 @@
+<div class="team-member-details-page">
+
+  @if (member) {
+
+    <section class="page-header">
+
+      <div>
+
+        <a
+          routerLink="/team"
+          class="back-link">
+          ← Back to Team
+        </a>
+
+        <div class="profile-heading">
+
+          <div class="avatar">
+            {{
+              member.name
+                .charAt(0)
+            }}
+          </div>
+
+          <div>
+
+            <span class="employee-id">
+              {{ member.employeeId }}
+            </span>
+
+            <h1>
+              {{ member.name }}
+            </h1>
+
+            <p>
+              {{ member.role }}
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <a
+        class="edit-button"
+        [routerLink]="[
+          '/team',
+          member.id,
+          'edit'
+        ]">
+        Edit Profile
+      </a>
+
+    </section>
+
+
+    <section class="summary-grid">
+
+      <article class="summary-card">
+
+        <span>Status</span>
+
+        <strong>
+          {{ member.status }}
+        </strong>
+
+      </article>
+
+
+      <article class="summary-card">
+
+        <span>Utilization</span>
+
+        <strong>
+          {{ member.utilization }}%
+        </strong>
+
+      </article>
+
+
+      <article class="summary-card">
+
+        <span>Capacity</span>
+
+        <strong>
+          {{ member.capacity }}%
+        </strong>
+
+      </article>
+
+
+      <article class="summary-card">
+
+        <span>Mission Assignments</span>
+
+        <strong>
+          {{ member.missionIds.length }}
+        </strong>
+
+      </article>
+
+    </section>
+
+
+    <section class="details-grid">
+
+      <article class="panel">
+
+        <div class="panel-header">
+          <h2>Contact Information</h2>
+        </div>
+
+        <div class="detail-list">
+
+          <div class="detail-row">
+
+            <span>Email</span>
+
+            <strong>
+              {{ member.email }}
+            </strong>
+
+          </div>
+
+          <div class="detail-row">
+
+            <span>Phone</span>
+
+            <strong>
+              {{ member.phone || 'N/A' }}
+            </strong>
+
+          </div>
+
+          <div class="detail-row">
+
+            <span>Location</span>
+
+            <strong>
+              {{ member.location }}
+            </strong>
+
+          </div>
+
+          <div class="detail-row">
+
+            <span>Role</span>
+
+            <strong>
+              {{ member.role }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <article class="panel">
+
+        <div class="panel-header">
+          <h2>Workload</h2>
+        </div>
+
+        <div class="workload-content">
+
+          <div class="workload-header">
+
+            <span>
+              Utilization
+            </span>
+
+            <strong>
+              {{ member.utilization }}%
+            </strong>
+
+          </div>
+
+          <div class="progress">
+
+            <div
+              class="progress-bar"
+              [class.warning]="
+                member.utilization >= 80 &&
+                member.utilization < 95
+              "
+              [class.danger]="
+                member.utilization >= 95
+              "
+              [style.width.%]="
+                member.utilization
+              ">
+            </div>
+
+          </div>
+
+          <div class="workload-meta">
+
+            <span>
+              Capacity
+            </span>
+
+            <strong>
+              {{ member.capacity }}%
+            </strong>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <section class="panel">
+
+      <div class="panel-header">
+
+        <div>
+
+          <h2>Mission Assignments</h2>
+
+          <p>
+            Missions currently supported by this team member.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="mission-list">
+
+        @for (
+          missionId of member.missionIds;
+          track missionId
+        ) {
+
+          <div class="mission-item">
+
+            <div class="mission-icon">
+              M
+            </div>
+
+            <div>
+
+              <strong>
+                {{ getMissionName(missionId) }}
+              </strong>
+
+              <span>
+                {{ getMissionCode(missionId) }}
+              </span>
+
+            </div>
+
+          </div>
+
+        } @empty {
+
+          <div class="empty-state">
+            This team member is not currently assigned to a mission.
+          </div>
+
+        }
+
+      </div>
+
+    </section>
+
+
+    <section class="panel skills-panel">
+
+      <div class="panel-header">
+
+        <div>
+
+          <h2>Skills</h2>
+
+          <p>
+            Technical, operational, and management capabilities.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="skills-list">
+
+        @for (
+          skill of member.skills;
+          track skill
+        ) {
+
+          <span class="skill">
+            {{ skill }}
+          </span>
+
+        } @empty {
+
+          <span class="empty-state">
+            No skills listed.
+          </span>
+
+        }
+
+      </div>
+
+    </section>
+
+
+    <section class="last-updated">
+
+      Last updated
+      {{ member.lastUpdated | date:'MMM d, y' }}
+
+    </section>
+
+  }
+
+</div>
